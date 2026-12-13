@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Take the Test | GEMS Superpower Index</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Four taps to find your child's superpower. Free, from Nursery to Grade 12.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0A55C8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2730%27 fill=%27%230A55C8%27/%3E%3Cpath d=%27M37 10L18 36h12l-4 18 20-27H34z%27 fill=%27%23FFC53D%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one column of thumb-sized white tiles on the landing page's bright blue, built for a phone; the report becomes a paper card. */
+:root {
+  --hero-a: #0A55C8; --hero-b: #1F96F0; --gold: #FFC53D; --gold-2: #F59E0B; --sky: #00A3E0; --cta: #FF5A36;
+  --ink: #FFFFFF; --muted: #DCE8FF; --tile: #FFFFFF; --tile-ink: #16213D; --err: #FFE1DA;
+  --paper: #FFFBF3; --paper-ink: #16213D; --paper-muted: #56607A; --paper-line: #EADFCB;
+  --display: "Baloo 2", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; min-width: 0 }
+html { background: #1478E6 }
+html, body { min-height: 100% }
+body { min-height: 100vh; min-height: 100dvh }
+body { margin: 0; color: var(--ink); font: 16px/1.55 var(--body); -webkit-font-smoothing: antialiased;
+  background: radial-gradient(rgba(255,255,255,.08) 1.2px, transparent 1.4px) 0 0 / 18px 18px, linear-gradient(160deg, var(--hero-a), #1478E6 60%, var(--hero-b)) fixed }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--hero-a) }
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; padding: 10px max(12px, env(safe-area-inset-right, 0px)) 0 max(12px, env(safe-area-inset-left, 0px)) }
+.top div { max-width: 560px; margin: 0 auto; height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 0 18px;
+  border-radius: 99px; background: rgba(8,62,170,.82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,.14); box-shadow: 0 12px 30px -12px rgba(4,25,80,.55) }
+.top a { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font: 700 13px/1.1 var(--body) }
+.top img { height: 24px; width: auto; filter: brightness(0) invert(1) }
+.top small { color: var(--muted); font-size: 12px; font-weight: 600 }
+main { max-width: 560px; margin: 0 auto; padding-block: 22px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+#quiz { display: grid; gap: 18px; outline: none }
+h1 { font: 800 clamp(30px, 7.5vw, 40px)/1.08 var(--display); margin: 0; text-wrap: balance }
+h2 { margin: 0 }
+p { margin: 0 }
+.kicker { font: 700 13px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--gold) }
+.sub { color: var(--muted) }
+.dots { display: flex; gap: 6px }
+.dots i { flex: 1; height: 6px; border-radius: 99px; background: rgba(255,255,255,.22) }
+.dots i.on { background: var(--gold) }
+
+.tile { all: unset; box-sizing: border-box; cursor: pointer; background: var(--tile); color: var(--tile-ink); border-radius: 20px;
+  box-shadow: 0 14px 26px -14px rgba(4,25,80,.6); transition: transform .12s, box-shadow .12s, background .12s; -webkit-tap-highlight-color: transparent }
+.tile:hover { transform: translateY(-2px); box-shadow: 0 18px 30px -14px rgba(4,25,80,.7) }
+.tile:active { transform: scale(.97) }
+.tile:focus-visible, .go:focus-visible, .back:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px }
+.grades { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
+.grade { font: 800 20px/1 var(--display); text-align: center; padding: 22px 10px 19px }
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
+.opt { display: grid; justify-items: center; align-content: center; gap: 12px; padding: 20px 12px; min-height: 140px; text-align: center; font: 800 18px/1.15 var(--display) }
+.opt .ic { width: 46px; height: 46px; border-radius: 50%; background: #EAF2FF; color: var(--hero-a); display: grid; place-items: center; font: 800 20px/1 var(--display) }
+.opt.picked { background: var(--gold); transform: scale(.98) }
+.opt.picked .ic { background: #fff }
+.back { all: unset; cursor: pointer; justify-self: center; color: var(--muted); font-weight: 600; font-size: 15px; padding: 12px 16px }
+
+form { display: grid; gap: 8px }
+label { font-weight: 600; font-size: 14px; margin-top: 6px }
+input, select { width: 100%; font: 17px var(--body); color: var(--paper-ink); background: #fff; border: 2px solid transparent; border-radius: 14px; padding: 13px 14px }
+.phone { display: flex; align-items: stretch; background: #fff; border-radius: 14px; overflow: hidden }
+.phone span { display: grid; place-items: center; padding: 0 12px; color: var(--paper-muted); font-weight: 600; border-right: 1px solid var(--paper-line) }
+.phone input { border-radius: 0 }
+.tick { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: 13px; color: var(--muted); margin-top: 10px; line-height: 1.45 }
+.tick input { width: 22px; height: 22px; flex: none; margin-top: 1px; accent-color: var(--gold-2); padding: 0 }
+.campus-one { color: var(--muted); font-size: 14px; margin-top: 6px }
+.campus-one b { color: #fff }
+.err { background: rgba(255,90,54,.25); border: 1px solid #FFB4A8; color: var(--err); border-radius: 12px; padding: 10px 12px; font-size: 14px }
+.go { all: unset; box-sizing: border-box; cursor: pointer; text-align: center; background: linear-gradient(180deg, var(--gold), var(--gold-2)); color: var(--tile-ink);
+  font: 800 20px/1 var(--display); padding: 18px 20px 16px; border-radius: 99px; margin-top: 12px; text-decoration: none; display: block;
+  box-shadow: 0 12px 24px -8px rgba(245,158,11,.75), inset 0 -3px 0 rgba(0,0,0,.12) }
+.go:active { transform: translateY(1px) }
+.go[disabled] { opacity: .7; cursor: progress }
+
+.reading { display: grid; justify-items: center; gap: 20px; text-align: center; padding-top: 6vh }
+.orb { width: 120px; height: 120px; border-radius: 50%; background: var(--c); display: grid; place-items: center; animation: pulse 1s ease-in-out infinite alternate;
+  box-shadow: 0 0 0 12px rgba(255,255,255,.12), 0 0 60px var(--c) }
+.orb .ic svg { width: 56px; height: 56px; color: #fff }
+@keyframes pulse { to { transform: scale(1.08) } }
+.checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; text-align: left }
+.checks li { color: var(--muted); opacity: .45; transition: opacity .3s }
+.checks li::before { content: "\25CB  "; color: var(--gold) }
+.checks li.done { opacity: 1; color: #fff }
+.checks li.done::before { content: "\2713  " }
+
+.report { background: var(--paper); color: var(--paper-ink); border-radius: 28px; overflow: hidden; display: grid; gap: 0; box-shadow: 0 30px 60px -24px rgba(4,25,80,.7) }
+.report header { background: var(--c); color: #fff; padding: 22px 22px 20px; display: grid; gap: 6px; position: relative; border-top: 8px solid var(--brand) }
+.report header .kicker { color: rgba(255,255,255,.92) }
+.report .badge { position: absolute; top: 18px; right: 18px; width: 64px; height: 64px; border-radius: 50%; background: #fff; color: var(--c); display: grid; place-items: center; box-shadow: 0 6px 14px -6px rgba(0,0,0,.4) }
+.report .badge svg { width: 34px; height: 34px }
+.report header h1 { font-size: 42px; color: #fff; padding-right: 70px }
+.report section { padding: 14px 22px; border-bottom: 1.5px dashed var(--paper-line); display: grid; gap: 4px }
+.report section h2 { font: 700 11px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--paper-muted) }
+.report .invite { background: #FFF3D6 }
+.report .status { padding: 14px 22px 0; font-size: 14px; color: var(--paper-ink); font-weight: 600 }
+.report .go { margin: 12px 22px 0 }
+.report .go.share { background: #1FA855; color: #fff; box-shadow: 0 12px 24px -10px rgba(31,168,85,.7), inset 0 -3px 0 rgba(0,0,0,.15) }
+.report .back { color: var(--paper-muted); margin-top: 6px }
+.report .fine { padding: 4px 22px 20px; font-size: 12px; color: var(--paper-muted); text-align: center }
+noscript p { background: rgba(255,255,255,.15); padding: 16px; border-radius: 12px }
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important } }
+</style>
+</head>
+<body>
+<header class="top"><div>
+  <a href="../"><img src="../gems-logo.png" alt="GEMS Education" width="58" height="24"><span>Superpower Index</span></a>
+  <small>Free · 4 taps</small>
+</div></header>
+<main>
+  <div id="quiz" tabindex="-1" aria-live="polite">
+    <noscript><p>The test needs JavaScript to run. Please turn it on, or open this page in Chrome or Safari.</p></noscript>
+  </div>
+</main>
+<script src="content.js"></script>
+<script src="campuses.js"></script>
+<script src="quiz.js"></script>
+</body>
+</html>
