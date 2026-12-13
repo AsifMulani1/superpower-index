@@ -422,6 +422,18 @@ html { scroll-padding-top: calc(96px + env(safe-area-inset-top, 0px)) }
   .swipe i.on { width: 22px; background: var(--cta) }
   .swipe span { margin-left: 8px }
 }
+/* Phone: the five test steps become a swipe row too. */
+@media (max-width: 620px) {
+  .steps { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%; gap: 14px; row-gap: 0;
+    overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -20px; padding: 18px 20px 20px; scroll-padding-inline: 20px; scrollbar-width: none }
+  .steps::-webkit-scrollbar { display: none }
+  .steps li { grid-template-columns: none; align-items: start; scroll-snap-align: start }
+  .steps li .scr { grid-row: auto; margin: 6px 6px 10px }
+  .steps h3 { align-self: auto }
+  .how .swipe { color: #C4D1EC; margin-bottom: 18px }
+  .how .swipe i { background: rgba(255,255,255,.25) }
+  .how .swipe i.on { background: var(--gold) }
+}
 </style>
 <script type="application/ld+json">
 {
@@ -597,6 +609,7 @@ html { scroll-padding-top: calc(96px + env(safe-area-inset-top, 0px)) }
           <div class="msg"><div class="pdf"><span>PDF</span><b>Superpower report</b></div>Your child is <b>an Inventor</b> with a Captain streak.</div></div>
         <h3>Get the report</h3><p>A PDF on WhatsApp.</p></li>
     </ol>
+    <div class="swipe" data-for=".steps" aria-hidden="true"><span>Swipe</span></div>
     <div class="cta-row">
       <a class="cta" href="quiz/" data-quiz>Start with tap 1
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -778,7 +791,8 @@ html { scroll-padding-top: calc(96px + env(safe-area-inset-top, 0px)) }
     box.insertAdjacentHTML("afterbegin", Array.from({ length: n }, () => "<i></i>").join(""));
     const dots = [...box.querySelectorAll("i")];
     const mark = () => {
-      const i = Math.round(row.scrollLeft / (row.children[0].offsetWidth + 14));
+      const atEnd = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4;
+      const i = atEnd ? n - 1 : Math.round(row.scrollLeft / (row.children[0].offsetWidth + 14));
       dots.forEach((d, k) => d.classList.toggle("on", k === Math.min(i, n - 1)));
     };
     row.addEventListener("scroll", mark, { passive: true });
