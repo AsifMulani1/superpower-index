@@ -6,13 +6,13 @@
 <title>Free Talent Test for Kids | GEMS Superpower Profile</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="What's your child's superpower? A free 20-second talent test for parents of children from Nursery to Grade 12. Tap 4 answers and get a personal report on WhatsApp.">
-<link rel="canonical" href="https://gemseducationindia.com/superpower-index/">
+<link rel="canonical" href="https://gemseducationindia.com/superpower-profile/">
 <meta name="robots" content="noindex, follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GEMS Education India">
 <meta property="og:title" content="What's your child's superpower?">
 <meta property="og:description" content="A free 20-second talent test for parents. Tap 4 answers, get a personal report. Made by GEMS teachers.">
-<meta property="og:url" content="https://gemseducationindia.com/superpower-index/">
+<meta property="og:url" content="https://gemseducationindia.com/superpower-profile/">
 <meta property="og:image" content="https://asifmulani1.github.io/superpower-index/og-superpower-index.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -456,6 +456,7 @@ body:not(.scrolled) .top .nav-cta { background: transparent; color: #16213D; box
   .scroll-cue { display: none }
   .shadow-band img.band-kids { max-height: none; object-fit: contain }
 }
+html[data-launch="soon"] a[data-quiz] { cursor: default }
 </style>
 <script type="application/ld+json">
 {
@@ -466,12 +467,12 @@ body:not(.scrolled) .top .nav-cta { background: transparent; color: #16213D; box
       "@id": "https://gemseducationindia.com/#org",
       "name": "GEMS Education India",
       "url": "https://gemseducationindia.com/",
-      "logo": "https://gemseducationindia.com/superpower-index/gems-logo.png"
+      "logo": "https://gemseducationindia.com/superpower-profile/gems-logo.png"
     },
     {
       "@type": "WebPage",
-      "@id": "https://gemseducationindia.com/superpower-index/#page",
-      "url": "https://gemseducationindia.com/superpower-index/",
+      "@id": "https://gemseducationindia.com/superpower-profile/#page",
+      "url": "https://gemseducationindia.com/superpower-profile/",
       "name": "Free Talent Test for Kids | GEMS Superpower Profile",
       "description": "A free 20-second talent test for parents of children from Nursery to Grade 12, made by GEMS teachers.",
       "inLanguage": "en-IN",
@@ -481,7 +482,7 @@ body:not(.scrolled) .top .nav-cta { background: transparent; color: #16213D; box
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "GEMS Education India", "item": "https://gemseducationindia.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Superpower Profile", "item": "https://gemseducationindia.com/superpower-index/" }
+          { "@type": "ListItem", "position": 2, "name": "Superpower Profile", "item": "https://gemseducationindia.com/superpower-profile/" }
         ]
       }
     },
@@ -767,6 +768,17 @@ body:not(.scrolled) .top .nav-cta { background: transparent; color: #16213D; box
 (() => {
   const markScrolled = () => document.body.classList.toggle("scrolled", scrollY > innerHeight * .6);
   addEventListener("scroll", markScrolled, { passive: true }); markScrolled();
+
+  /* Before launch the Worker marks the page data-launch="soon", and every quiz link waits. */
+  if (document.documentElement.dataset.launch === "soon") {
+    document.querySelectorAll("a[data-quiz]").forEach(a => {
+      a.removeAttribute("href");
+      a.setAttribute("aria-disabled", "true");
+      const label = [...a.childNodes].find(n => n.nodeType === 3 && n.nodeValue.trim());
+      if (label) label.nodeValue = "Launching soon";
+      a.querySelector("svg")?.remove();
+    });
+  }
 
   document.querySelectorAll(".swipe").forEach(box => {
     const row = document.querySelector(box.dataset.for);

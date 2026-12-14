@@ -1,10 +1,10 @@
 /* Superpower quiz: grade band, one tap per question, unlock, report.
    Every question, answer, power, school and word comes from the quiz GEMS last published in the
-   CRM, read through the Worker at /superpower-index/api/content. Nothing about the quiz is in
-   this file. Submissions go to the Worker at /superpower-index/api/submit, never to the CRM. */
+   CRM, read through the Worker at /superpower-profile/api/content. Nothing about the quiz is in
+   this file. Submissions go to the Worker at /superpower-profile/api/submit, never to the CRM. */
 (() => {
   const LIVE_HOST = "gemseducationindia.com";
-  const API = "/superpower-index/api/";
+  const API = "/superpower-profile/api/";
   const LIVE = isLive(location.hostname);
   const TRACKING = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "fbclid"];
 
@@ -194,7 +194,7 @@
 
     reportScreen(sent) {
       const r = this.report, w = this.quiz.wording, brand = r.campus ? r.campus.colour : this.quiz.colour;
-      const share = w.share.replace("{power}", `${article(r.top)} ${r.top}`).replace("{link}", `https://${LIVE_HOST}/superpower-index/`);
+      const share = w.share.replace("{power}", `${article(r.top)} ${r.top}`).replace("{link}", `https://${LIVE_HOST}/superpower-profile/`);
       this.paint(this.taps + 1, `<article class="report" style="--c:${esc(r.power.colour)};--brand:${esc(brand)}">
         <header><p class="kicker">${esc(this.quiz.bands[r.band].name)} · ${esc(this.quiz.profile_name)}</p>
           <div class="badge">${badge(r)}</div><h1>The ${esc(r.top)}</h1><p>${esc(r.streakLine)}</p></header>
