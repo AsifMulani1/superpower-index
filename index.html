@@ -418,12 +418,13 @@ html { scroll-padding-top: calc(96px + env(safe-area-inset-top, 0px)) }
 .hero-bg img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 50%; transform-origin: 20% 45%; animation: drift 18s ease-in-out infinite alternate }
 @keyframes drift { to { transform: scale(1.035) } }
 .hero { --accent: #C2410C }
-.hero .wrap { padding-top: 110px }
-.hero-copy { margin-left: auto; width: min(620px, 50%); gap: 26px; position: relative }
-.hero h1 { color: #16213D; font-size: clamp(38px, 4.4vw, 64px); line-height: .98; letter-spacing: -.015em }
+/* Two-column grid: the copy starts on the centre line and the headline is sized to end on the header's right edge. */
+.hero .wrap { padding-top: 40px; container-type: inline-size }
+.hero-copy { margin-left: 50%; width: 50%; gap: 28px; position: relative }
+.hero h1 { color: #16213D; font-size: calc(50cqi / 8.35); line-height: .98; letter-spacing: -.015em }
 .hero h1 .pow { color: var(--accent) }
 .hero h1 .pow::after { background: var(--accent); opacity: .16; height: .2em; bottom: .04em }
-.hero-arrow { position: absolute; left: -150px; top: -40px; width: 130px; color: var(--accent) }
+.hero-arrow { position: absolute; left: -132px; top: -104px; width: 124px; color: var(--accent) }
 .hero-arrow path { stroke-width: 5 }
 /* A soft cream fade under the text hides the floor strip and leads into the next section; it stays off the girl. */
 .hero::after { content: ""; position: absolute; left: 44%; right: 0; bottom: 0; height: 26%; z-index: 1; pointer-events: none;
@@ -436,7 +437,7 @@ body:not(.scrolled) .top nav a { color: #16213D }
 body:not(.scrolled) .brand img { filter: none }
 body:not(.scrolled) .brand span { color: #5B3B1E; border-color: rgba(22,33,61,.18) }
 body:not(.scrolled) .top .nav-cta { background: transparent; color: #16213D; box-shadow: inset 0 0 0 2px #16213D }
-.scroll-cue { position: absolute; z-index: 2; left: 50%; bottom: 24px; width: 46px; height: 46px; margin-left: -23px; border-radius: 50%; display: grid; place-items: center;
+.scroll-cue { position: absolute; z-index: 2; left: 50%; bottom: 24px; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
   background: #fff; color: #16213D; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 8px 20px -8px rgba(90,50,10,.45); animation: nudge 2.4s ease-in-out infinite }
 .scroll-cue svg { width: 22px; height: 22px }
 @keyframes nudge { 50% { transform: translateY(6px) } }
