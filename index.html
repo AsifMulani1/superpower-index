@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Free Talent Test for Kids | GEMS Superpower Index</title>
+<title>Free Talent Test for Kids | GEMS Superpower Profile</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="What's your child's superpower? A free 20-second talent test for parents of children from Nursery to Grade 12. Tap 4 answers and get a personal report on WhatsApp.">
 <link rel="canonical" href="https://gemseducationindia.com/superpower-index/">
@@ -85,14 +85,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   radial-gradient(rgba(255,255,255,.09) 1.2px, transparent 1.4px) 0 0 / 18px 18px; pointer-events: none }
 .hero .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 40px; align-items: center }
 .hero-copy { display: grid; gap: 22px; min-width: 0 }
-.hero .eyebrow { color: var(--sky) }
 .hero h1 { font-size: clamp(44px, 7.2vw, 84px); letter-spacing: -.01em }
 .hero h1 .pow { color: var(--gold); position: relative; display: inline-block }
 .hero h1 .pow::after { content: ""; position: absolute; left: 2%; right: 2%; bottom: .06em; height: .14em; background: var(--cta); border-radius: 99px; z-index: -1; transform: rotate(-1.5deg) }
 .hero h1 .pow { z-index: 0 }
-.hero .lede { font-size: clamp(18px, 2vw, 21px); color: #D2DDF3; max-width: 34ch }
 .hero .cta-row { display: grid; gap: 14px; justify-items: start }
-.hero .cta-note { color: #C4D1EC }
 
 /* Powers: one age switch drives every card, so each card shows one line, not three. */
 .ages { display: flex; flex-wrap: wrap; gap: 10px; margin: -8px 0 28px }
@@ -316,11 +313,9 @@ body::before { background: var(--hero-a) }
 .hero::before { background: radial-gradient(ellipse 50% 60% at 72% 62%, rgba(255,255,255,.22), transparent 70%) }
 .hero .wrap { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: end; gap: 24px }
 .hero-copy { align-self: center; padding-bottom: 20px }
-.hero .eyebrow { color: #CFE6FF }
 .hero h1 { color: #fff }
 .hero h1 .pow { color: #FFC53D }
 .hero h1 .pow::after { background: rgba(255,255,255,.25) }
-.hero .lede, .hero .cta-note { color: #E3EEFF }
 
 /* Powers: a character on a soft colour blob */
 .age-btn { border: 2px solid var(--line); box-shadow: 0 6px 14px -10px rgba(10,52,134,.4) }
@@ -422,16 +417,27 @@ html { scroll-padding-top: calc(96px + env(safe-area-inset-top, 0px)) }
 .hero-bg { position: absolute; inset: 0; z-index: 0 }
 .hero-bg img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 50%; transform-origin: 20% 45%; animation: drift 18s ease-in-out infinite alternate }
 @keyframes drift { to { transform: scale(1.035) } }
-.hero-copy { margin-left: auto; width: min(560px, 46%); padding: 64px 0 0; position: relative }
-.hero .eyebrow { color: #9A3F12 }
-.hero h1 { color: #16213D }
-.hero h1 .pow { color: #C2410C }
-.hero h1 .pow::after { background: rgba(255,255,255,.65) }
-.hero .cta-note { color: #5B3B1E }
-.hero .cta-note span::before { color: #C2410C }
-.hero-arrow { position: absolute; left: -150px; top: 30px; width: 130px; color: #C2410C; opacity: .8 }
+.hero { --accent: #C2410C }
+.hero .wrap { padding-top: 110px }
+.hero-copy { margin-left: auto; width: min(620px, 50%); gap: 26px; position: relative }
+.hero h1 { color: #16213D; font-size: clamp(38px, 4.4vw, 64px); line-height: .98; letter-spacing: -.015em }
+.hero h1 .pow { color: var(--accent) }
+.hero h1 .pow::after { background: var(--accent); opacity: .16; height: .2em; bottom: .04em }
+.hero-arrow { position: absolute; left: -150px; top: -40px; width: 130px; color: var(--accent) }
+.hero-arrow path { stroke-width: 5 }
+/* A soft cream fade under the text hides the floor strip and leads into the next section; it stays off the girl. */
+.hero::after { content: ""; position: absolute; left: 44%; right: 0; bottom: 0; height: 26%; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,251,243,0), rgba(255,251,243,.92));
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%); mask-image: linear-gradient(90deg, transparent, #000 30%) }
+/* Over the hero the header is frosted glass with dark text; it turns GEMS blue once the page scrolls past it. */
+.top .wrap { transition: background .35s, box-shadow .35s, border-color .35s }
+body:not(.scrolled) .top .wrap { background: rgba(255,250,240,.38); border-color: rgba(255,255,255,.5); box-shadow: 0 10px 30px -18px rgba(90,50,10,.5) }
+body:not(.scrolled) .top nav a { color: #16213D }
+body:not(.scrolled) .brand img { filter: none }
+body:not(.scrolled) .brand span { color: #5B3B1E; border-color: rgba(22,33,61,.18) }
+body:not(.scrolled) .top .nav-cta { background: transparent; color: #16213D; box-shadow: inset 0 0 0 2px #16213D }
 .scroll-cue { position: absolute; z-index: 2; left: 50%; bottom: 24px; width: 46px; height: 46px; margin-left: -23px; border-radius: 50%; display: grid; place-items: center;
-  background: rgba(255,255,255,.6); color: #16213D; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 8px 20px -8px rgba(90,50,10,.45); animation: nudge 2.4s ease-in-out infinite }
+  background: #fff; color: #16213D; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 8px 20px -8px rgba(90,50,10,.45); animation: nudge 2.4s ease-in-out infinite }
 .scroll-cue svg { width: 22px; height: 22px }
 @keyframes nudge { 50% { transform: translateY(6px) } }
 @media (prefers-reduced-motion: reduce) { .hero-bg img, .scroll-cue { animation: none } }
@@ -439,9 +445,13 @@ html { scroll-padding-top: calc(96px + env(safe-area-inset-top, 0px)) }
 .shadow-band img.band-kids { border-radius: 0; box-shadow: none; filter: drop-shadow(0 26px 30px rgba(120,70,10,.3)) }
 @media (max-width: 960px) {
   .hero { align-items: flex-end; padding-top: 0; background: #FCE3AE }
-  .hero-bg { bottom: auto; height: 60% }
+  .hero-bg { bottom: auto; height: 68% }
+  .hero .wrap { padding-top: 0 }
+  .hero h1 { font-size: 44px }
+  .hero::after { display: none }
+  body:not(.scrolled) .top nav { border-top-color: rgba(22,33,61,.12) }
   .hero-bg img { object-position: 40% 18%; transform-origin: 40% 30%; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent) }
-  .hero-copy { width: auto; margin: 0; padding: 0 0 30px }
+  .hero-copy { width: auto; margin: 0; padding: 0 0 30px; gap: 20px }
   .scroll-cue { display: none }
   .shadow-band img.band-kids { max-height: none; object-fit: contain }
 }
@@ -461,7 +471,7 @@ html { scroll-padding-top: calc(96px + env(safe-area-inset-top, 0px)) }
       "@type": "WebPage",
       "@id": "https://gemseducationindia.com/superpower-index/#page",
       "url": "https://gemseducationindia.com/superpower-index/",
-      "name": "Free Talent Test for Kids | GEMS Superpower Index",
+      "name": "Free Talent Test for Kids | GEMS Superpower Profile",
       "description": "A free 20-second talent test for parents of children from Nursery to Grade 12, made by GEMS teachers.",
       "inLanguage": "en-IN",
       "dateModified": "2026-12-13",
@@ -470,18 +480,18 @@ html { scroll-padding-top: calc(96px + env(safe-area-inset-top, 0px)) }
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "GEMS Education India", "item": "https://gemseducationindia.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Superpower Index", "item": "https://gemseducationindia.com/superpower-index/" }
+          { "@type": "ListItem", "position": 2, "name": "Superpower Profile", "item": "https://gemseducationindia.com/superpower-index/" }
         ]
       }
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
-        { "@type": "Question", "name": "Is the GEMS Superpower Index free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The test and the basic report are free. You tap 4 answers, share your name, mobile and email, and the report arrives as a PDF on WhatsApp." } },
+        { "@type": "Question", "name": "Is the GEMS Superpower Profile free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The test and the basic report are free. You tap 4 answers, share your name, mobile and email, and the report arrives as a PDF on WhatsApp." } },
         { "@type": "Question", "name": "Which ages is it for?", "acceptedAnswer": { "@type": "Answer", "text": "Children from Nursery to Grade 12. The first tap asks your child's grade, and the questions change to suit that age." } },
         { "@type": "Question", "name": "Is this an IQ test?", "acceptedAnswer": { "@type": "Answer", "text": "No. It does not measure intelligence and gives no score. It shows what your child is drawn to right now, so you can feed that interest at home and at school." } },
-        { "@type": "Question", "name": "Is it the same as a DMIT or fingerprint test?", "acceptedAnswer": { "@type": "Answer", "text": "No. DMIT tests claim to read talent from fingerprints, and the Indian Psychiatric Society has called that approach unscientific. The Superpower Index uses no fingerprints or biometrics. It asks you what your child actually does, and every report is written and signed off by the GEMS academic team." } },
-        { "@type": "Question", "name": "How can I identify my child's talent at home?", "acceptedAnswer": { "@type": "Answer", "text": "Watch what your child chooses when nobody is directing them: what they build, ask, play and talk about. Notice what they repeat without being asked. The Superpower Index turns those everyday signs into one of six superpowers, with one activity to try this week." } },
+        { "@type": "Question", "name": "Is it the same as a DMIT or fingerprint test?", "acceptedAnswer": { "@type": "Answer", "text": "No. DMIT tests claim to read talent from fingerprints, and the Indian Psychiatric Society has called that approach unscientific. The Superpower Profile uses no fingerprints or biometrics. It asks you what your child actually does, and every report is written and signed off by the GEMS academic team." } },
+        { "@type": "Question", "name": "How can I identify my child's talent at home?", "acceptedAnswer": { "@type": "Answer", "text": "Watch what your child chooses when nobody is directing them: what they build, ask, play and talk about. Notice what they repeat without being asked. The Superpower Profile turns those everyday signs into one of six superpowers, with one activity to try this week." } },
         { "@type": "Question", "name": "What is in the report?", "acceptedAnswer": { "@type": "Answer", "text": "Your child's superpower and their streak (the runner-up power), what it looks like at their age, one activity to try this week, and where that power grows at a GEMS school near you." } },
         { "@type": "Question", "name": "What happens to my data?", "acceptedAnswer": { "@type": "Answer", "text": "We never ask for your child's name or photo, and your answers are never used for ad targeting. GEMS uses your contact details only to send your report and to talk to you about admissions, and you can opt out at any time." } },
         { "@type": "Question", "name": "What is the full report?", "acceptedAnswer": { "@type": "Answer", "text": "The basic report comes from your answers as a parent. The full report comes from your child: on a visit to a GEMS school, your child plays a short question game and you get a profile across all six powers." } }
@@ -497,7 +507,7 @@ html { scroll-padding-top: calc(96px + env(safe-area-inset-top, 0px)) }
   <div class="wrap">
     <a class="brand" href="https://gemseducationindia.com/" aria-label="GEMS Education India home">
       <img src="gems-logo.png" alt="GEMS Education" width="72" height="30">
-      <span>Superpower<br>Index</span>
+      <span>Superpower<br>Profile</span>
     </a>
     <nav aria-label="Sections"><a href="#powers">Powers</a><a href="#how">How it works</a><a href="#report">Report</a><a href="#guide">Guide</a><a href="#faq">FAQ</a></nav>
     <a class="nav-cta" href="quiz/" data-quiz>Take the test</a>
@@ -514,12 +524,10 @@ html { scroll-padding-top: calc(96px + env(safe-area-inset-top, 0px)) }
   <div class="wrap">
     <div class="hero-copy">
       <svg class="hero-arrow" viewBox="0 0 140 96" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M132 14C96 2 46 14 24 74"/><path d="M10 58l14 18 17-14"/></svg>
-      <p class="eyebrow">Free talent test · Nursery to Grade 12</p>
-      <h1 id="h1">What's your child's <span class="pow">superpower?</span></h1>
+      <h1 id="h1">What's your child's<br><span class="pow">superpower?</span></h1>
       <div class="cta-row">
-        <a class="cta" href="quiz/" data-quiz>Find my child's superpower
+        <a class="cta" href="quiz/" data-quiz>Find out for free
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <p class="cta-note"><span>Free</span><span>No child's name needed</span></p>
       </div>
     </div>
   </div>
@@ -701,7 +709,7 @@ html { scroll-padding-top: calc(96px + env(safe-area-inset-top, 0px)) }
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow c">The method</p>
-      <h2 id="method-h">How the Superpower Index works</h2>
+      <h2 id="method-h">How the Superpower Profile works</h2>
     </div>
     <dl class="facts">
       <div><dt>6</dt><dd><b>Superpowers</b>Six ways children show what draws them in.</dd></div>
@@ -719,11 +727,11 @@ html { scroll-padding-top: calc(96px + env(safe-area-inset-top, 0px)) }
       <h2 id="faq-h">Good questions</h2>
     </div>
     <div class="faq">
-      <details open><summary>Is the GEMS Superpower Index free?</summary><p>Yes. The test and the basic report are free. You tap 4 answers, share your name, mobile and email, and the report arrives as a PDF on WhatsApp.</p></details>
+      <details open><summary>Is the GEMS Superpower Profile free?</summary><p>Yes. The test and the basic report are free. You tap 4 answers, share your name, mobile and email, and the report arrives as a PDF on WhatsApp.</p></details>
       <details><summary>Which ages is it for?</summary><p>Children from Nursery to Grade 12. The first tap asks your child's grade, and the questions change to suit that age.</p></details>
       <details><summary>Is this an IQ test?</summary><p>No. It does not measure intelligence and gives no score. It shows what your child is drawn to right now, so you can feed that interest at home and at school.</p></details>
-      <details><summary>Is it the same as a DMIT or fingerprint test?</summary><p>No. DMIT tests claim to read talent from fingerprints, and the Indian Psychiatric Society has called that approach unscientific. The Superpower Index uses no fingerprints or biometrics. It asks you what your child actually does, and every report is written and signed off by the GEMS academic team.</p></details>
-      <details><summary>How can I identify my child's talent at home?</summary><p>Watch what your child chooses when nobody is directing them: what they build, ask, play and talk about. Notice what they repeat without being asked. The Superpower Index turns those everyday signs into one of six superpowers, with one activity to try this week.</p></details>
+      <details><summary>Is it the same as a DMIT or fingerprint test?</summary><p>No. DMIT tests claim to read talent from fingerprints, and the Indian Psychiatric Society has called that approach unscientific. The Superpower Profile uses no fingerprints or biometrics. It asks you what your child actually does, and every report is written and signed off by the GEMS academic team.</p></details>
+      <details><summary>How can I identify my child's talent at home?</summary><p>Watch what your child chooses when nobody is directing them: what they build, ask, play and talk about. Notice what they repeat without being asked. The Superpower Profile turns those everyday signs into one of six superpowers, with one activity to try this week.</p></details>
       <details><summary>What is in the report?</summary><p>Your child's superpower and their streak (the runner-up power), what it looks like at their age, one activity to try this week, and where that power grows at a GEMS school near you.</p></details>
       <details><summary>What happens to my data?</summary><p>We never ask for your child's name or photo, and your answers are never used for ad targeting. GEMS uses your contact details only to send your report and to talk to you about admissions, and you can opt out at any time.</p></details>
       <details><summary>What is the full report?</summary><p>The basic report comes from your answers as a parent. The full report comes from your child: on a visit to a GEMS school, your child plays a short question game and you get a profile across all six powers.</p></details>
@@ -744,7 +752,7 @@ html { scroll-padding-top: calc(96px + env(safe-area-inset-top, 0px)) }
 
 <footer class="site gut">
   <div class="wrap">
-    <p>© GEMS Education India · Superpower Index</p>
+    <p>© GEMS Education India · Superpower Profile</p>
     <nav aria-label="Legal">
       <a href="https://gemseducationindia.com/">GEMS Education India</a>
       <a href="https://gemseducationindia.com/privacy-policy">Privacy policy</a>
@@ -756,6 +764,9 @@ html { scroll-padding-top: calc(96px + env(safe-area-inset-top, 0px)) }
 <script src="campaigns.js"></script>
 <script>
 (() => {
+  const markScrolled = () => document.body.classList.toggle("scrolled", scrollY > innerHeight * .6);
+  addEventListener("scroll", markScrolled, { passive: true }); markScrolled();
+
   document.querySelectorAll(".swipe").forEach(box => {
     const row = document.querySelector(box.dataset.for);
     const n = row.children.length;

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Take the Test | GEMS Superpower Index</title>
+<title>Take the Test | GEMS Superpower Profile</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Four taps to find your child's superpower. Free, from Nursery to Grade 12.">
 <meta name="robots" content="noindex, follow">
@@ -93,7 +93,7 @@ input, select { width: 100%; font: 17px var(--body); color: var(--paper-ink); ba
 .report { background: var(--paper); color: var(--paper-ink); border-radius: 28px; overflow: hidden; display: grid; gap: 0; box-shadow: 0 30px 60px -24px rgba(4,25,80,.7) }
 .report header { background: var(--c); color: #fff; padding: 22px 22px 20px; display: grid; gap: 6px; position: relative; border-top: 8px solid var(--brand) }
 .report header .kicker { color: rgba(255,255,255,.92) }
-.report .badge { position: absolute; top: 18px; right: 18px; width: 64px; height: 64px; border-radius: 50%; background: #fff; color: var(--c); display: grid; place-items: center; box-shadow: 0 6px 14px -6px rgba(0,0,0,.4) }
+.report .badge { position: absolute; top: 18px; right: 18px; width: 64px; height: 64px; border-radius: 50%; background: var(--c); border: 3px solid #fff; color: #fff; display: grid; place-items: center; box-shadow: 0 6px 14px -6px rgba(0,0,0,.4) }
 .report .badge svg { width: 34px; height: 34px }
 .report header h1 { font-size: 42px; color: #fff; padding-right: 70px }
 .report section { padding: 14px 22px; border-bottom: 1.5px dashed var(--paper-line); display: grid; gap: 4px }
@@ -104,22 +104,23 @@ input, select { width: 100%; font: 17px var(--body); color: var(--paper-ink); ba
 .report .go.share { background: #1FA855; color: #fff; box-shadow: 0 12px 24px -10px rgba(31,168,85,.7), inset 0 -3px 0 rgba(0,0,0,.15) }
 .report .back { color: var(--paper-muted); margin-top: 6px }
 .report .fine { padding: 4px 22px 20px; font-size: 12px; color: var(--paper-muted); text-align: center }
+.ic img { width: 100%; height: 100%; object-fit: contain; display: block }
+.report .badge .ic { width: 34px; height: 34px; font: 800 26px/34px var(--display); text-align: center }
+.orb .ic { width: 56px; height: 56px; color: #fff; font: 800 40px/56px var(--display); text-align: center }
 noscript p { background: rgba(255,255,255,.15); padding: 16px; border-radius: 12px }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important } }
 </style>
 </head>
 <body>
 <header class="top"><div>
-  <a href="../"><img src="../gems-logo.png" alt="GEMS Education" width="58" height="24"><span>Superpower Index</span></a>
-  <small>Free · 4 taps</small>
+  <a href="../"><img src="../gems-logo.png" alt="GEMS Education" width="58" height="24"><span data-profile-name>Superpower Profile</span></a>
+  <small>Free</small>
 </div></header>
 <main>
   <div id="quiz" tabindex="-1" aria-live="polite">
     <noscript><p>The test needs JavaScript to run. Please turn it on, or open this page in Chrome or Safari.</p></noscript>
   </div>
 </main>
-<script src="content.js"></script>
-<script src="campuses.js"></script>
 <script src="quiz.js"></script>
 </body>
 </html>
