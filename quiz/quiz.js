@@ -105,7 +105,7 @@
     }
 
     gradeScreen() {
-      this.paint(1, `<p class="kicker">Tap 1 of ${this.taps}</p><h1>Your child is in…</h1>
+      this.paint(1, `<p class="kicker">Tap 1 of ${this.taps}</p><h1>How old is your child?</h1>
         <div class="grades">${this.quiz.bands.map((b, i) => `<button type="button" class="tile grade" data-g="${i}">${esc(b.name)}</button>`).join("")}</div>`);
       this.on("[data-g]", b => { this.band = +b.dataset.g; this.picks = []; this.track("sp_grade", { grade: this.quiz.bands[this.band].name }); this.questionScreen(0); });
     }
@@ -197,7 +197,7 @@
       const share = w.share.replace("{power}", `${article(r.top)} ${r.top}`).replace("{link}", `https://${LIVE_HOST}/superpower-profile/`);
       this.paint(this.taps + 1, `<article class="report" style="--c:${esc(r.power.colour)};--brand:${esc(brand)}">
         <header><p class="kicker">${esc(this.quiz.bands[r.band].name)} · ${esc(this.quiz.profile_name)}</p>
-          <div class="badge">${badge(r)}</div><h1>The ${esc(r.top)}</h1><p>${esc(r.streakLine)}</p></header>
+          <div class="badge">${badge(r)}</div><h1>The ${esc(r.top)}</h1>${r.power.tagline ? `<p class="tagline">${esc(r.power.tagline)}</p>` : ""}<p>${esc(r.streakLine)}</p></header>
         <section><h2>At this age</h2><p>${esc(r.text.look)}</p></section>
         <section><h2>Try this week</h2><p>${esc(r.text.try)}</p></section>
         <section><h2>Where it grows at GEMS</h2><p>${esc(r.power.grows)}${r.campus ? `. Ask about it on a visit to ${esc(r.campus.name)}.` : "."}</p></section>
