@@ -91,8 +91,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .hero h1 .pow::after { content: ""; position: absolute; left: 2%; right: 2%; bottom: .06em; height: .14em; background: var(--cta); border-radius: 99px; z-index: -1; transform: rotate(-1.5deg) }
 .hero h1 .pow { z-index: 0 }
 .hero .lede { font-size: clamp(18px, 2vw, 21px); color: #D2DDF3; max-width: 34ch }
-.ticker { font: 700 20px/1.3 var(--display); color: #fff; min-height: 1.3em }
-.ticker b { color: var(--tc, var(--gold)); transition: color .3s }
 .hero .cta-row { display: grid; gap: 14px; justify-items: start }
 .hero .cta-note { color: #C4D1EC }
 
@@ -323,7 +321,6 @@ body::before { background: var(--hero-a) }
 .hero h1 .pow { color: #FFC53D }
 .hero h1 .pow::after { background: rgba(255,255,255,.25) }
 .hero .lede, .hero .cta-note { color: #E3EEFF }
-.ticker b { color: #fff; background: var(--tc, var(--inventor)); padding: 0 10px 1px; border-radius: 10px; display: inline-block; transition: background .3s }
 
 /* Powers: a character on a soft colour blob */
 .age-btn { border: 2px solid var(--line); box-shadow: 0 6px 14px -10px rgba(10,52,134,.4) }
@@ -430,8 +427,6 @@ html { scroll-padding-top: calc(96px + env(safe-area-inset-top, 0px)) }
 .hero h1 { color: #16213D }
 .hero h1 .pow { color: #C2410C }
 .hero h1 .pow::after { background: rgba(255,255,255,.65) }
-.hero .ticker { color: #16213D }
-.hero .ticker b { background: color-mix(in srgb, var(--tc, var(--inventor)) 86%, #000) }
 .hero .cta-note { color: #5B3B1E }
 .hero .cta-note span::before { color: #C2410C }
 .hero-arrow { position: absolute; left: -150px; top: 30px; width: 130px; color: #C2410C; opacity: .8 }
@@ -521,7 +516,6 @@ html { scroll-padding-top: calc(96px + env(safe-area-inset-top, 0px)) }
       <svg class="hero-arrow" viewBox="0 0 140 96" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M132 14C96 2 46 14 24 74"/><path d="M10 58l14 18 17-14"/></svg>
       <p class="eyebrow">Free talent test · Nursery to Grade 12</p>
       <h1 id="h1">What's your child's <span class="pow">superpower?</span></h1>
-      <p class="ticker" aria-live="off">Could yours be <b id="tick">an Inventor</b>?</p>
       <div class="cta-row">
         <a class="cta" href="quiz/" data-quiz>Find my child's superpower
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -762,26 +756,6 @@ html { scroll-padding-top: calc(96px + env(safe-area-inset-top, 0px)) }
 <script src="campaigns.js"></script>
 <script>
 (() => {
-  const POWERS = [
-    ["an Inventor", "var(--inventor)", "Inventor", "Inventors keep tinkering until it works. Lego, screwdrivers and \"let me try\" are their language."],
-    ["an Explorer", "var(--explorer)", "Explorer", "Explorers never stop asking why. Every walk turns into a field trip."],
-    ["a Storyteller", "var(--storyteller)", "Storyteller", "Storytellers find the words for everything."],
-    ["a Maestro", "var(--maestro)", "Maestro", "Maestros bring rhythm and colour to everything."],
-    ["a Captain", "var(--captain)", "Captain", "Captains bring others along. The game doesn't start until everyone is in."],
-    ["a Champion", "var(--champion)", "Champion", "Champions never sit still for long. If it can be a race, it is one."]
-  ];
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const tick = document.getElementById("tick");
-  let i = 0;
-  function show(n) {
-    tick.textContent = POWERS[n][0];
-    tick.parentElement.style.setProperty("--tc", POWERS[n][1]);
-  }
-  show(0);
-  if (!reduce) setInterval(() => { i = (i + 1) % POWERS.length; show(i); }, 2200);
-
-
-
   document.querySelectorAll(".swipe").forEach(box => {
     const row = document.querySelector(box.dataset.for);
     const n = row.children.length;
