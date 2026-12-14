@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: bright blue hero with the illustrated kids, then soft-shadowed sections on a paper ground, ending in one big CTA band. */
+/* Layout: full-screen photo hero, then soft-shadowed sections on a paper ground, ending in one big CTA band. */
 :root {
   --night: #0B2457; --night-2: #12306E; --sky: #00A3E0; --gold: #F4C542; --ink-on-night: #FFFFFF;
   --paper: #FFFBF3; --card: #FFFFFF; --ink: #16213D; --muted: #56607A; --line: #EADFCB; --dot: rgba(11,36,87,.07);
@@ -290,7 +290,7 @@ footer.site a { color: #fff }
   html { scroll-behavior: auto }
 }
 
-/* v2 skin (13 Dec): bright GEMS-blue hero with the illustrated kids, floating doodles, pill nav,
+/* v2 skin (13 Dec): pill nav, GEMS-blue accents
    and soft shadows in place of the hard comic outlines. Overrides the rules above. */
 :root { --night: #0A3486; --night-2: #1446A8; --hero-a: #0A55C8; --hero-b: #1F96F0; --fixed-ink: #16213D;
   --sh: 0 18px 40px -14px rgba(10,52,134,.28), 0 2px 6px rgba(10,52,134,.07);
@@ -316,7 +316,6 @@ body::before { background: var(--hero-a) }
 /* Hero */
 .hero { background: linear-gradient(115deg, var(--hero-a) 0%, #1478E6 55%, var(--hero-b) 100%); padding-top: 120px; padding-bottom: 130px }
 .hero::before { background: radial-gradient(ellipse 50% 60% at 72% 62%, rgba(255,255,255,.22), transparent 70%) }
-.doodles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; color: #fff; opacity: .2 }
 .hero .wrap { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: end; gap: 24px }
 .hero-copy { align-self: center; padding-bottom: 20px }
 .hero .eyebrow { color: #CFE6FF }
@@ -325,15 +324,6 @@ body::before { background: var(--hero-a) }
 .hero h1 .pow::after { background: rgba(255,255,255,.25) }
 .hero .lede, .hero .cta-note { color: #E3EEFF }
 .ticker b { color: #fff; background: var(--tc, var(--inventor)); padding: 0 10px 1px; border-radius: 10px; display: inline-block; transition: background .3s }
-.kids { position: relative; margin: 0 -20px -40px 0 }
-.kids::before { content: ""; position: absolute; left: 8%; right: 8%; bottom: 2%; height: 14%; border-radius: 50%; background: radial-gradient(rgba(4,30,90,.45), transparent 70%) }
-.kids img { position: relative; display: block; width: 100%; height: auto }
-.chip { position: absolute; left: var(--x); top: var(--y); z-index: 2; display: flex; align-items: center; gap: 6px; padding: 5px 12px 5px 5px; border-radius: 99px;
-  background: #fff; color: var(--fixed-ink); font: 800 14px/1 var(--display); box-shadow: 0 10px 20px -8px rgba(4,25,80,.5); transition: transform .3s, background .3s, color .3s; white-space: nowrap }
-.chip i { width: 26px; height: 26px; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center; transition: background .3s, color .3s }
-.chip svg { width: 60%; height: 60% }
-.chip.on { transform: scale(1.12); background: var(--c); color: #fff }
-.chip.on i { background: #fff; color: var(--c) }
 
 /* Powers: a character on a soft colour blob */
 .age-btn { border: 2px solid var(--line); box-shadow: 0 6px 14px -10px rgba(10,52,134,.4) }
@@ -377,15 +367,12 @@ body::before { background: var(--hero-a) }
   .top nav { display: none }
   .hero { padding-bottom: 120px }
   .hero .wrap { grid-template-columns: minmax(0, 1fr) }
-  .kids { margin: 8px auto -30px; width: min(100%, 620px) }
   .shadow-band .wrap { grid-template-columns: minmax(0, 1fr) }
   .shadow-band img { max-height: 520px; object-fit: cover; object-position: 30% 30% }
 }
 @media (max-width: 620px) {
   .top .wrap { padding-left: 16px }
   .hero { padding-top: 104px }
-  .chip { font-size: 11px; padding: 3px 8px 3px 3px; gap: 4px }
-  .chip i { width: 20px; height: 20px }
   .power .art { height: 220px }
 }
 
@@ -400,10 +387,6 @@ body::before { background: var(--hero-a) }
   .facts dd { font-size: 13.5px }
 }
 html { scroll-padding-top: calc(96px + env(safe-area-inset-top, 0px)) }
-/* Teaser removed (13 Dec): the kids sit on the hero's bottom edge. */
-.hero { padding-bottom: 0 }
-.kids { margin-bottom: 0 }
-@media (max-width: 960px) { .hero { padding-bottom: 0 } .kids { margin-bottom: 0 } }
 /* Phone: the section links become a scrolling row under the logo, and swipe rows get dots. */
 @media (max-width: 960px) {
   .top { margin-bottom: -118px }
@@ -434,20 +417,37 @@ html { scroll-padding-top: calc(96px + env(safe-area-inset-top, 0px)) }
   .how .swipe i { background: rgba(255,255,255,.25) }
   .how .swipe i.on { background: var(--gold) }
 }
-/* Hero photo (14 Dec): the superhero-shadow girl as a framed card; the power tags float on its edges. */
-.hero { padding-bottom: clamp(56px, 7vw, 96px) }
-.hero .wrap { align-items: center }
-.hero-photo { margin: 0 12px 0 40px }
-.hero-photo::before { display: none }
-.hero-photo img { aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 62%; border-radius: 36px;
-  border: 6px solid rgba(255,255,255,.9); box-shadow: 0 40px 80px -30px rgba(4,25,80,.75) }
-.hero-photo .chip { box-shadow: 0 10px 24px -8px rgba(4,25,80,.45) }
+/* Hero (14 Dec): the shadow photo fills the first screen. hero-wide.webp is the photo with its wall
+   carried on to the right, so the headline sits on the same corridor wall. */
+.hero { min-height: max(100svh, 640px); padding-block: 0; display: flex; align-items: center; overflow: hidden; background: #F6D9A4 }
+.hero::before { display: none }
+.hero .wrap { display: block; width: 100%; position: relative; z-index: 2 }
+.hero-bg { position: absolute; inset: 0; z-index: 0 }
+.hero-bg img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 50%; transform-origin: 20% 45%; animation: drift 18s ease-in-out infinite alternate }
+@keyframes drift { to { transform: scale(1.035) } }
+.hero-copy { margin-left: auto; width: min(560px, 46%); padding: 64px 0 0; position: relative }
+.hero .eyebrow { color: #9A3F12 }
+.hero h1 { color: #16213D }
+.hero h1 .pow { color: #C2410C }
+.hero h1 .pow::after { background: rgba(255,255,255,.65) }
+.hero .ticker { color: #16213D }
+.hero .ticker b { background: color-mix(in srgb, var(--tc, var(--inventor)) 86%, #000) }
+.hero .cta-note { color: #5B3B1E }
+.hero .cta-note span::before { color: #C2410C }
+.hero-arrow { position: absolute; left: -150px; top: 30px; width: 130px; color: #C2410C; opacity: .8 }
+.scroll-cue { position: absolute; z-index: 2; left: 50%; bottom: 24px; width: 46px; height: 46px; margin-left: -23px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(255,255,255,.6); color: #16213D; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 8px 20px -8px rgba(90,50,10,.45); animation: nudge 2.4s ease-in-out infinite }
+.scroll-cue svg { width: 22px; height: 22px }
+@keyframes nudge { 50% { transform: translateY(6px) } }
+@media (prefers-reduced-motion: reduce) { .hero-bg img, .scroll-cue { animation: none } }
+@media (max-width: 1240px) { .hero-arrow { display: none } .hero-bg img { object-position: -90px 50% } }
 .shadow-band img.band-kids { border-radius: 0; box-shadow: none; filter: drop-shadow(0 26px 30px rgba(120,70,10,.3)) }
 @media (max-width: 960px) {
-  .hero { padding-bottom: 56px }
-  .hero-photo { margin: 12px auto 0; width: min(100% - 28px, 560px) }
-  .hero-photo img { aspect-ratio: 4 / 4.4 }
-  .hero-photo .chip { left: max(var(--x), -3%) }
+  .hero { align-items: flex-end; padding-top: 0; background: #FCE3AE }
+  .hero-bg { bottom: auto; height: 60% }
+  .hero-bg img { object-position: 40% 18%; transform-origin: 40% 30%; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent) }
+  .hero-copy { width: auto; margin: 0; padding: 0 0 30px }
+  .scroll-cue { display: none }
   .shadow-band img.band-kids { max-height: none; object-fit: contain }
 }
 </style>
@@ -512,20 +512,13 @@ html { scroll-padding-top: calc(96px + env(safe-area-inset-top, 0px)) }
 <div class="ribbon gut" id="ribbon" hidden><span></span></div>
 <main>
 <section class="hero gut" aria-labelledby="h1">
-  <svg class="doodles" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <circle cx="1060" cy="420" r="330" stroke-width="2"/><circle cx="1060" cy="420" r="250" stroke-width="2" stroke-dasharray="4 14"/>
-    <path d="M90 120l14 28 30 4-22 21 6 30-28-15-27 15 5-30-22-21 31-4z"/>
-    <path d="M1330 90l9 18 20 3-14 14 3 20-18-10-18 10 4-20-15-14 21-3z"/>
-    <circle cx="560" cy="110" r="24"/><ellipse cx="560" cy="110" rx="46" ry="12" transform="rotate(-20 560 110)"/>
-    <path d="M40 520h40M60 500v40M1390 620h30M1405 605v30M700 690h26M713 677v26"/>
-    <path d="M470 640c30-40 70-40 90 0s60 40 90 0"/>
-    <path d="M1250 300v-50l30-8v50"/><circle cx="1243" cy="300" r="9"/><circle cx="1273" cy="292" r="9"/>
-    <path d="M160 330l70-20-20 70-12-30z"/><path d="M198 350l12-40"/>
-    <path d="M620 40l26 46h-52z"/>
-    <circle cx="330" cy="700" r="10"/><circle cx="1380" cy="420" r="7"/><circle cx="820" cy="60" r="6"/>
-  </svg>
+  <picture class="hero-bg">
+    <source media="(max-width: 960px)" srcset="img/shadow.webp">
+    <img src="img/hero-wide.webp" alt="A smiling schoolgirl in a maroon blazer, hands on hips, casting a superhero shadow on the corridor wall" width="3743" height="1800" fetchpriority="high">
+  </picture>
   <div class="wrap">
     <div class="hero-copy">
+      <svg class="hero-arrow" viewBox="0 0 140 96" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M132 14C96 2 46 14 24 74"/><path d="M10 58l14 18 17-14"/></svg>
       <p class="eyebrow">Free talent test · Nursery to Grade 12</p>
       <h1 id="h1">What's your child's <span class="pow">superpower?</span></h1>
       <p class="ticker" aria-live="off">Could yours be <b id="tick">an Inventor</b>?</p>
@@ -535,16 +528,8 @@ html { scroll-padding-top: calc(96px + env(safe-area-inset-top, 0px)) }
         <p class="cta-note"><span>Free</span><span>No child's name needed</span></p>
       </div>
     </div>
-    <figure class="kids hero-photo">
-      <img src="img/shadow.webp" alt="A smiling schoolgirl in a maroon blazer, hands on hips, casting a superhero shadow on the corridor wall" width="1100" height="1370" fetchpriority="high">
-      <span class="chip" data-p="0" style="--x:-7%;--y:14%;--c:var(--inventor)"><i><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="6"><circle cx="24" cy="24" r="14" stroke-dasharray="5.5 5.5"/><circle cx="24" cy="24" r="6"/></svg></i>Inventor</span>
-      <span class="chip" data-p="1" style="--x:-9%;--y:44%;--c:var(--explorer)"><i><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5"><circle cx="24" cy="24" r="18"/><path d="M30 18l-4 10-8 2 4-10z" fill="currentColor"/></svg></i>Explorer</span>
-      <span class="chip" data-p="2" style="--x:-6%;--y:74%;--c:var(--storyteller)"><i><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M6 12c6-2 12-2 18 2v24c-6-4-12-4-18-2zM42 12c-6-2-12-2-18 2v24c6-4 12-4 18-2z"/></svg></i>Storyteller</span>
-      <span class="chip" data-p="3" style="--x:78%;--y:8%;--c:var(--maestro)"><i><svg viewBox="0 0 48 48" fill="currentColor"><circle cx="16" cy="34" r="7"/><rect x="20" y="8" width="4.5" height="27"/><path d="M24 8c8 2 12 6 12 13-3-4-7-5-12-5z"/></svg></i>Maestro</span>
-      <span class="chip" data-p="4" style="--x:80%;--y:40%;--c:var(--captain)"><i><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M12 42V6"/><path d="M12 8h24l-6 8 6 8H12z" fill="currentColor"/></svg></i>Captain</span>
-      <span class="chip" data-p="5" style="--x:77%;--y:84%;--c:var(--champion)"><i><svg viewBox="0 0 48 48" fill="currentColor"><path d="M28 4L10 27h12l-4 17 20-25H26z"/></svg></i>Champion</span>
-    </figure>
   </div>
+  <a class="scroll-cue" href="#powers" aria-label="See the six superpowers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
 </section>
 
 <section class="powers gut" id="powers" aria-labelledby="powers-h" data-age="1">
@@ -789,12 +774,10 @@ html { scroll-padding-top: calc(96px + env(safe-area-inset-top, 0px)) }
   ];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const tick = document.getElementById("tick");
-  const badges = [...document.querySelectorAll(".chip")];
   let i = 0;
   function show(n) {
     tick.textContent = POWERS[n][0];
     tick.parentElement.style.setProperty("--tc", POWERS[n][1]);
-    badges.forEach(b => b.classList.toggle("on", +b.dataset.p === n));
   }
   show(0);
   if (!reduce) setInterval(() => { i = (i + 1) % POWERS.length; show(i); }, 2200);
