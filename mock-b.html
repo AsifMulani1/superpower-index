@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free Talent Test for Kids | GEMS Superpower Index</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="What's your child's superpower? A free 20-second talent test for parents of children from Nursery to Grade 12. Tap 4 answers and get a personal report on WhatsApp.">
+<link rel="canonical" href="https://gemseducationindia.com/superpower-index/">
+<meta name="robots" content="noindex, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GEMS Education India">
+<meta property="og:title" content="What's your child's superpower?">
+<meta property="og:description" content="A free 20-second talent test for parents. Tap 4 answers, get a personal report. Made by GEMS teachers.">
+<meta property="og:url" content="https://gemseducationindia.com/superpower-index/">
+<meta property="og:image" content="https://gemseducationindia.com/superpower-index/og-superpower-index.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A55C8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2730%27 fill=%27%230A55C8%27/%3E%3Cpath d=%27M37 10L18 36h12l-4 18 20-27H34z%27 fill=%27%23FFC53D%27/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: bright blue hero with the illustrated kids, then soft-shadowed sections on a paper ground, ending in one big CTA band. */
+:root {
+  --night: #0B2457; --night-2: #12306E; --sky: #00A3E0; --gold: #F4C542; --ink-on-night: #FFFFFF;
+  --paper: #FFFBF3; --card: #FFFFFF; --ink: #16213D; --muted: #56607A; --line: #EADFCB; --dot: rgba(11,36,87,.07);
+  --cta: #FF5A36; --cta-ink: #FFFFFF; --cta-shadow: #B8381D;
+  --inventor: #F07F1F; --explorer: #23A05A; --storyteller: #5B5BE0; --maestro: #DB3F86; --captain: #D99A06; --champion: #E5473A;
+  --display: "Baloo 2", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #0E1630; --card: #16213F; --ink: #EEF2FA; --muted: #A6B1CB; --line: #26335A; --dot: rgba(255,255,255,.05);
+  --night: #07183D; --night-2: #0D2554; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #0E1630; --card: #16213F; --ink: #EEF2FA; --muted: #A6B1CB; --line: #26335A; --dot: rgba(255,255,255,.05);
+  --night: #07183D; --night-2: #0D2554; color-scheme: dark }
+
+* { box-sizing: border-box }
+html { scroll-behavior: smooth }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 var(--body); -webkit-font-smoothing: antialiased }
+h1, h2, h3 { font-family: var(--display); line-height: 1.08; margin: 0; text-wrap: balance; font-weight: 800 }
+p { margin: 0 }
+img { max-width: 100% }
+a { color: inherit }
+.gut { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)) }
+.wrap { max-width: 1160px; margin: 0 auto }
+.eyebrow { font: 700 12px/1 var(--body); letter-spacing: .14em; text-transform: uppercase }
+section { padding-block: clamp(56px, 8vw, 96px) }
+.sec-head { display: grid; gap: 12px; max-width: 720px; margin-bottom: 36px }
+.sec-head h2 { font-size: clamp(32px, 4.4vw, 48px) }
+.sec-head p { color: var(--muted); font-size: 18px }
+.eyebrow.c { color: var(--cta) }
+
+/* Buttons */
+.cta { display: inline-flex; align-items: center; gap: 10px; background: var(--cta); color: var(--cta-ink); text-decoration: none;
+  font: 800 19px/1 var(--display); padding: 18px 26px 16px; border-radius: 16px; box-shadow: 0 5px 0 var(--cta-shadow);
+  transition: transform .12s, box-shadow .12s }
+.cta:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--cta-shadow) }
+.cta:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--cta-shadow) }
+.cta:focus-visible, .nav-cta:focus-visible, summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px }
+.cta svg { width: 20px; height: 20px }
+.cta-note { font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 16px }
+.cta-note span::before { content: "✓ "; color: var(--gold); font-weight: 700 }
+
+/* Header */
+.top { background: var(--night); position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; border-bottom: 1px solid rgba(255,255,255,.08) }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--night) }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff }
+.brand img { height: 30px; width: auto; filter: brightness(0) invert(1) }
+.brand span { font: 700 13px/1.1 var(--body); color: #B9C8E8; border-left: 1px solid rgba(255,255,255,.2); padding-left: 12px }
+.nav-cta { background: var(--gold); color: var(--night); text-decoration: none; font: 800 15px/1 var(--display); padding: 11px 16px 9px; border-radius: 12px; white-space: nowrap }
+
+.ribbon { background: var(--gold); color: #16213D; text-align: center; font: 800 16px/1.3 var(--display); padding-block: 10px }
+
+/* Hero */
+.hero { background: var(--night); color: var(--ink-on-night); position: relative; overflow: hidden; padding-block: clamp(40px, 7vw, 80px) clamp(56px, 8vw, 96px) }
+.hero::before { content: ""; position: absolute; inset: 0; background:
+  radial-gradient(circle at 78% 40%, rgba(0,163,224,.35), transparent 45%),
+  radial-gradient(rgba(255,255,255,.09) 1.2px, transparent 1.4px) 0 0 / 18px 18px; pointer-events: none }
+.hero .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 40px; align-items: center }
+.hero-copy { display: grid; gap: 22px; min-width: 0 }
+.hero .eyebrow { color: var(--sky) }
+.hero h1 { font-size: clamp(44px, 7.2vw, 84px); letter-spacing: -.01em }
+.hero h1 .pow { color: var(--gold); position: relative; display: inline-block }
+.hero h1 .pow::after { content: ""; position: absolute; left: 2%; right: 2%; bottom: .06em; height: .14em; background: var(--cta); border-radius: 99px; z-index: -1; transform: rotate(-1.5deg) }
+.hero h1 .pow { z-index: 0 }
+.hero .lede { font-size: clamp(18px, 2vw, 21px); color: #D2DDF3; max-width: 34ch }
+.ticker { font: 700 20px/1.3 var(--display); color: #fff; min-height: 1.3em }
+.ticker b { color: var(--tc, var(--gold)); transition: color .3s }
+.hero .cta-row { display: grid; gap: 14px; justify-items: start }
+.hero .cta-note { color: #C4D1EC }
+
+/* Powers: one age switch drives every card, so each card shows one line, not three. */
+.ages { display: flex; flex-wrap: wrap; gap: 10px; margin: -8px 0 28px }
+.age-btn { all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 2px; min-height: 44px; padding: 10px 18px; border: 2.5px solid var(--ink); border-radius: 16px;
+  background: var(--card); color: var(--ink); font: 600 14px/1.2 var(--body); transition: transform .12s }
+.age-btn b { font: 800 22px/1 var(--display) }
+.age-btn:hover { transform: translateY(-2px) }
+.age-btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); box-shadow: 4px 4px 0 var(--gold) }
+.age-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px }
+.powers-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px }
+.power { background: var(--card); border: 2.5px solid var(--ink); border-radius: 26px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; box-shadow: 7px 7px 0 var(--c); transition: transform .2s }
+.power:hover { transform: translateY(-4px) rotate(-.5deg) }
+.power .art { position: relative; height: 150px; background: var(--c); overflow: hidden; display: grid; place-items: center }
+.power .art::before { content: ""; position: absolute; inset: -40%; background: repeating-conic-gradient(rgba(255,255,255,.16) 0 10deg, transparent 10deg 20deg) }
+.power .art::after { content: ""; position: absolute; inset: 0; background: radial-gradient(rgba(255,255,255,.22) 1.3px, transparent 1.5px) 0 0 / 14px 14px }
+.power .big { position: relative; z-index: 1; width: 96px; height: 96px; border-radius: 50%; background: #fff; color: var(--c); display: grid; place-items: center;
+  border: 4px solid var(--ink); box-shadow: 0 7px 0 rgba(0,0,0,.28) }
+.power .big svg { width: 52%; height: 52% }
+.power .body { padding: 20px 22px 22px; display: grid; gap: 10px; align-content: start }
+.power h3 { font-size: 30px; line-height: 1 }
+.power .tag { font: 700 16px/1.3 var(--display); color: var(--c) }
+.power dl { margin: 0 }
+.power dt { display: none }
+.power dd { margin: 0; font-size: 16px; line-height: 1.5; display: none }
+.powers[data-age="0"] dd[data-a="0"], .powers[data-age="1"] dd[data-a="1"], .powers[data-age="2"] dd[data-a="2"] { display: block }
+.power .try { margin-top: 4px; background: var(--paper); border: 2px dashed var(--c); border-radius: 16px; padding: 12px 14px; font-size: 15px; line-height: 1.45 }
+.power .try b { display: block; font: 800 13px/1 var(--display); color: var(--c); margin-bottom: 5px; letter-spacing: .02em }
+
+/* Steps: each one is a tiny phone screen of that tap. */
+.how { background: var(--night); color: #fff; position: relative; overflow: hidden }
+.how::before { content: ""; position: absolute; inset: 0; background: radial-gradient(rgba(255,255,255,.07) 1.2px, transparent 1.4px) 0 0 / 18px 18px; pointer-events: none }
+.how .wrap { position: relative }
+.how .sec-head p { color: #C4D1EC }
+.how .eyebrow { color: var(--gold) }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; counter-reset: s; position: relative }
+.steps::before { content: ""; position: absolute; left: 6%; right: 6%; top: 118px; border-top: 3px dashed rgba(244,197,66,.45) }
+.steps li { counter-increment: s; display: grid; gap: 8px; align-content: start; position: relative }
+.steps li::before { content: "Tap " counter(s); position: absolute; z-index: 2; top: -12px; left: 12px; font: 800 13px/1 var(--display); color: var(--night); background: var(--gold); padding: 7px 10px 5px; border-radius: 99px; box-shadow: 0 3px 0 rgba(0,0,0,.3) }
+.steps li.done::before { content: "Done"; background: #25D366; color: #06331A }
+.scr { position: relative; background: #fff; color: #16213D; border: 3px solid #fff; outline: 6px solid #1B3A7A; border-radius: 22px; aspect-ratio: 4 / 5; padding: 26px 10px 10px; display: grid; grid-template-rows: auto 1fr; gap: 8px; margin: 6px 6px 10px; box-shadow: 0 14px 30px rgba(0,0,0,.35) }
+.steps .scr .sq { font: 800 14px/1.1 var(--display); text-align: center; color: #16213D; padding: 0 }
+.scr i { font-style: normal }
+.g4 { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; align-content: center }
+.g4 i { font: 700 11px/1 var(--body); text-align: center; padding: 6px 2px; border-radius: 8px; background: #EEF2FA; white-space: nowrap }
+.g4 i.on { background: var(--sky); color: #fff }
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-content: center }
+.g2 i { aspect-ratio: 1; border-radius: 12px; background: var(--c); color: #fff; display: grid; place-items: center; opacity: .55 }
+.g2 i svg { width: 50%; height: 50% }
+.g2 i.on, .says i.on { opacity: 1; outline: 3px solid var(--gold); outline-offset: 1px }
+.g2.words i { aspect-ratio: auto; min-height: 44px; font: 800 11px/1.1 var(--display); text-align: center; padding: 4px }
+.says { display: grid; gap: 6px; align-content: center }
+.says i { position: relative; background: #EEF2FA; border-radius: 12px 12px 12px 3px; padding: 6px 10px; font: 800 14px/1 var(--display); justify-self: start; opacity: .75 }
+.says i:nth-child(even) { justify-self: end; border-radius: 12px 12px 3px 12px }
+.says i.on { background: var(--gold) }
+.scr.wa { background: #ECE5DD; grid-template-rows: auto 1fr }
+.steps .scr.wa .sq { background: #075E54; color: #fff; margin: -26px -10px 0; padding: 28px 8px 8px; border-radius: 18px 18px 0 0; font-size: 12px }
+.scr .msg { align-self: center; background: #DCF8C6; border-radius: 12px 12px 3px 12px; padding: 7px; font: 500 11px/1.35 var(--body); box-shadow: 0 1px 1px rgba(0,0,0,.15) }
+.scr .pdf { display: flex; gap: 6px; align-items: center; background: #fff; border-radius: 8px; padding: 6px; margin-bottom: 6px }
+.scr .pdf span { background: var(--champion); color: #fff; font: 800 9px/1 var(--body); padding: 6px 4px; border-radius: 4px }
+.scr .pdf b { font: 700 10px/1.2 var(--body) }
+.steps h3 { font-size: 22px; padding-inline: 4px }
+.steps p { color: #C4D1EC; font-size: 15px; line-height: 1.45; padding-inline: 4px }
+.how .cta-row { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center }
+.how .cta-note { color: #C4D1EC }
+
+/* Report: the sample sits in a phone, the two tiers as tickets. */
+.report-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 56px; align-items: center }
+.phone { margin: 0 auto; width: 100%; max-width: 360px; background: #0A1838; border-radius: 44px; padding: 14px; box-shadow: 14px 14px 0 var(--inventor), 0 30px 60px rgba(11,36,87,.25); position: relative; transform: rotate(-2deg) }
+.phone .notch { width: 34%; height: 22px; background: #0A1838; border-radius: 0 0 14px 14px; position: absolute; left: 33%; top: 14px; z-index: 2 }
+.sample { background: #fff; color: #16213D; border-radius: 32px; overflow: hidden }
+.sample .head { position: relative; background: var(--inventor); color: #fff; padding: 44px 22px 22px; display: grid; gap: 6px; overflow: hidden }
+.sample .head::before { content: ""; position: absolute; inset: -50%; background: repeating-conic-gradient(rgba(255,255,255,.14) 0 10deg, transparent 10deg 20deg) }
+.sample .head > * { position: relative }
+.sample .medal { width: 64px; height: 64px; border-radius: 50%; background: #fff; color: var(--inventor); display: grid; place-items: center; border: 3px solid #16213D; box-shadow: 0 5px 0 rgba(0,0,0,.25); margin-bottom: 6px }
+.sample .medal svg { width: 55% }
+.sample .head small { font: 700 12px/1 var(--body); opacity: .95 }
+.sample .head strong { font: 800 40px/1 var(--display) }
+.sample .head span { font-size: 15px; line-height: 1.4 }
+.sample .head em { font-style: normal; font-weight: 700; background: rgba(255,255,255,.25); padding: 0 6px; border-radius: 6px }
+.sample .rows { display: grid; gap: 14px; padding: 20px }
+.sample .rows div { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: start }
+.sample .rows i { width: 34px; height: 34px; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center; font: 800 16px/1 var(--display); font-style: normal }
+.sample .rows p { font-size: 15px; line-height: 1.4 }
+.sample .rows b { display: block; font: 800 15px/1.2 var(--display); margin-bottom: 2px }
+.phone .tagline { text-align: center; font-size: 13px; color: #B9C8E8; padding: 12px 10px 4px }
+.tiers { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px }
+.tier { border: 2.5px solid var(--ink); border-radius: 22px; padding: 20px; background: var(--card); display: grid; gap: 8px; align-content: start }
+.tier.main { background: var(--gold); color: #16213D; box-shadow: 6px 6px 0 var(--ink) }
+.tier .pill { justify-self: start; font: 800 13px/1 var(--display); background: var(--ink); color: var(--paper); padding: 7px 10px 5px; border-radius: 99px }
+.tier .pill.alt { background: var(--sky); color: #fff }
+.tier.main .pill { background: #16213D; color: #fff }
+.tier h3 { font-size: 28px }
+.tier .sub { font-size: 14px; opacity: .8 }
+.tier ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 8px; font-size: 15px; line-height: 1.4 }
+.tier li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px }
+.tier li::before { content: "✓"; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 800 12px/1 var(--body); background: var(--ink); color: var(--paper) }
+.tier.main li::before { background: #16213D; color: var(--gold) }
+
+/* Guide */
+.guide { padding-top: 0 }
+.guide-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px }
+.guide-col { background: var(--card); border: 2.5px solid var(--ink); border-radius: 26px; overflow: hidden; display: grid; align-content: start }
+.guide-col header { background: var(--c); color: #fff; padding: 18px 20px; display: flex; align-items: center; gap: 14px }
+.guide-col header > b { font: 800 44px/1 var(--display); flex: none }
+.guide-col h3 { font-size: 24px }
+.guide-col .age { font: 700 13px/1.2 var(--body); opacity: .9 }
+.guide-col ul { list-style: none; margin: 0; padding: 8px 20px 16px; display: grid }
+.guide-col li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px 0; font-size: 15.5px; line-height: 1.45; border-bottom: 1.5px dashed var(--line) }
+.guide-col li:last-child { border-bottom: 0 }
+.guide-col li i { width: 40px; height: 40px; border-radius: 12px; background: color-mix(in srgb, var(--c) 16%, transparent); color: var(--c); display: grid; place-items: center }
+.guide-col li svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round }
+
+/* Trust */
+.trust { background: var(--card); border-top: 2.5px solid var(--ink) }
+.not-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px }
+.not { border-radius: 24px; padding: 24px; background: var(--paper); display: grid; gap: 8px; align-content: start; border: 2.5px solid var(--ink) }
+.not > i { font-style: normal; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font: 800 32px/1 var(--display); color: #fff; border: 3px solid var(--ink); box-shadow: 0 5px 0 var(--ink); margin-bottom: 6px; transform: rotate(-8deg) }
+.not.no > i { background: var(--champion) }
+.not.yes > i { background: var(--explorer) }
+.not h3 { font-size: 26px }
+.not p { color: var(--muted); font-size: 15.5px }
+.quote-band { background: var(--gold); color: #16213D; border-block: 2.5px solid var(--ink); padding-block: clamp(40px, 6vw, 72px); text-align: center }
+.quote { font: 800 clamp(34px, 5.6vw, 64px)/1.05 var(--display); max-width: 20ch; margin: 0 auto }
+.quote small { display: block; font: 600 16px/1.4 var(--body); margin-top: 14px; opacity: .8 }
+
+/* Method: four big numbers. */
+.facts { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px }
+.facts div { background: var(--card); border: 2.5px solid var(--ink); border-radius: 24px; padding: 22px; display: grid; gap: 10px; align-content: start }
+.facts div:nth-child(1) { box-shadow: 6px 6px 0 var(--inventor) }
+.facts div:nth-child(2) { box-shadow: 6px 6px 0 var(--explorer) }
+.facts div:nth-child(3) { box-shadow: 6px 6px 0 var(--storyteller) }
+.facts div:nth-child(4) { box-shadow: 6px 6px 0 var(--maestro) }
+.facts dt { font: 800 clamp(48px, 6vw, 72px)/.9 var(--display); color: var(--cta) }
+.facts dd { margin: 0; font-size: 15px; color: var(--muted); line-height: 1.5 }
+.facts dd b { display: block; font: 800 19px/1.2 var(--display); color: var(--ink); margin-bottom: 4px }
+.updated { margin-top: 28px; font-size: 13px; color: var(--muted) }
+
+/* FAQ */
+.faq { display: grid; gap: 12px; max-width: 860px }
+.faq details { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 0 22px }
+.faq details[open] { border-color: var(--ink) }
+.faq summary { cursor: pointer; list-style: none; padding: 18px 0; font: 700 20px/1.3 var(--display); display: flex; justify-content: space-between; gap: 16px }
+.faq summary::-webkit-details-marker { display: none }
+.faq summary::after { content: "+"; font-size: 28px; line-height: .8; color: var(--cta); flex: none }
+.faq details[open] summary::after { content: "–" }
+.faq details p { padding-bottom: 18px; color: var(--muted); max-width: 70ch }
+
+/* Final CTA */
+.final { background: var(--cta); color: #fff; text-align: center; position: relative; overflow: hidden }
+.final::before { content: ""; position: absolute; inset: 0; background: radial-gradient(rgba(255,255,255,.16) 1.4px, transparent 1.6px) 0 0 / 20px 20px }
+.final .wrap { position: relative; display: grid; gap: 22px; justify-items: center }
+.final h2 { font-size: clamp(38px, 6vw, 68px) }
+.final p { font-size: 19px; max-width: 46ch }
+.final .cta { background: var(--night); box-shadow: 0 5px 0 #030C22 }
+.final .cta-note { justify-content: center; color: #FFE7DF }
+.final .cta-note span::before { color: #fff }
+
+footer.site { background: var(--night); color: #B9C8E8; padding-block: 36px; font-size: 14px }
+footer.site .wrap { display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; align-items: center }
+footer.site nav { display: flex; flex-wrap: wrap; gap: 8px 20px }
+footer.site a { color: #fff }
+
+/* Responsive */
+@media (max-width: 960px) {
+  .hero .wrap, .report-grid, .guide-cols { grid-template-columns: minmax(0, 1fr) }
+  .powers-grid, .facts { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 32px }
+  .steps::before { display: none }
+  .guide-cols { max-width: 640px }
+}
+@media (max-width: 760px) {
+  .not-grid { grid-template-columns: minmax(0, 1fr) }
+  .not { grid-template-columns: 64px minmax(0, 1fr); column-gap: 16px }
+  .not > i { grid-row: span 2; margin: 0 }
+}
+@media (max-width: 620px) {
+  .powers-grid, .tiers, .facts { grid-template-columns: minmax(0, 1fr) }
+  .ages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px }
+  .age-btn { padding: 10px; font-size: 12px }
+  .steps { grid-template-columns: minmax(0, 1fr); row-gap: 22px }
+  .steps li { grid-template-columns: 132px minmax(0, 1fr); column-gap: 16px; align-items: center }
+  .steps li .scr { grid-row: span 2; margin: 6px }
+  .steps h3, .steps p { padding: 0 }
+  .steps h3 { align-self: end }
+  .steps p { align-self: start }
+  .power .art { height: 120px }
+  .brand span { display: none }
+  .hero .wrap { gap: 28px }
+  .badge-label { font-size: 11px }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important }
+  html { scroll-behavior: auto }
+}
+
+/* v2 skin (13 Dec): bright GEMS-blue hero with the illustrated kids, floating doodles, pill nav,
+   and soft shadows in place of the hard comic outlines. Overrides the rules above. */
+:root { --night: #0A3486; --night-2: #1446A8; --hero-a: #0A55C8; --hero-b: #1F96F0; --fixed-ink: #16213D;
+  --sh: 0 18px 40px -14px rgba(10,52,134,.28), 0 2px 6px rgba(10,52,134,.07);
+  --sh-lg: 0 30px 70px -20px rgba(10,52,134,.38), 0 4px 12px rgba(10,52,134,.08) }
+:root[data-theme="dark"] { --night: #071E52; --night-2: #0E2E73 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --night: #071E52; --night-2: #0E2E73 } }
+body::before { background: var(--hero-a) }
+
+/* Floating pill header */
+.top { background: transparent; border: 0; padding-top: 12px; margin-bottom: -76px }
+.top .wrap { height: 64px; padding: 0 8px 0 22px; border-radius: 99px; background: rgba(8,62,170,.82);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 12px 30px -12px rgba(4,25,80,.55); border: 1px solid rgba(255,255,255,.14) }
+.top nav { display: flex; gap: 24px; margin-left: auto; margin-right: 8px }
+.top nav a { color: #fff; text-decoration: none; font: 700 16px/1 var(--display); opacity: .92 }
+.top nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 6px }
+.nav-cta, .cta { border-radius: 99px; background: linear-gradient(180deg, #FFC53D, #F59E0B); color: var(--fixed-ink);
+  box-shadow: 0 12px 24px -8px rgba(245,158,11,.75), inset 0 -3px 0 rgba(0,0,0,.12) }
+.nav-cta { padding: 13px 20px 11px }
+.cta:hover { box-shadow: 0 16px 28px -8px rgba(245,158,11,.85), inset 0 -3px 0 rgba(0,0,0,.12) }
+.cta:active { transform: translateY(1px); box-shadow: 0 6px 14px -6px rgba(245,158,11,.75), inset 0 -2px 0 rgba(0,0,0,.12) }
+.cta-note span::before { color: #FFC53D }
+
+/* Hero */
+.hero { background: linear-gradient(115deg, var(--hero-a) 0%, #1478E6 55%, var(--hero-b) 100%); padding-top: 120px; padding-bottom: 130px }
+.hero::before { background: radial-gradient(ellipse 50% 60% at 72% 62%, rgba(255,255,255,.22), transparent 70%) }
+.doodles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; color: #fff; opacity: .2 }
+.hero .wrap { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: end; gap: 24px }
+.hero-copy { align-self: center; padding-bottom: 20px }
+.hero .eyebrow { color: #CFE6FF }
+.hero h1 { color: #fff }
+.hero h1 .pow { color: #FFC53D }
+.hero h1 .pow::after { background: rgba(255,255,255,.25) }
+.hero .lede, .hero .cta-note { color: #E3EEFF }
+.ticker b { color: #fff; background: var(--tc, var(--inventor)); padding: 0 10px 1px; border-radius: 10px; display: inline-block; transition: background .3s }
+.kids { position: relative; margin: 0 -20px -40px 0 }
+.kids::before { content: ""; position: absolute; left: 8%; right: 8%; bottom: 2%; height: 14%; border-radius: 50%; background: radial-gradient(rgba(4,30,90,.45), transparent 70%) }
+.kids img { position: relative; display: block; width: 100%; height: auto }
+.chip { position: absolute; left: var(--x); top: var(--y); z-index: 2; display: flex; align-items: center; gap: 6px; padding: 5px 12px 5px 5px; border-radius: 99px;
+  background: #fff; color: var(--fixed-ink); font: 800 14px/1 var(--display); box-shadow: 0 10px 20px -8px rgba(4,25,80,.5); transition: transform .3s, background .3s, color .3s; white-space: nowrap }
+.chip i { width: 26px; height: 26px; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center; transition: background .3s, color .3s }
+.chip svg { width: 60%; height: 60% }
+.chip.on { transform: scale(1.12); background: var(--c); color: #fff }
+.chip.on i { background: #fff; color: var(--c) }
+
+/* Powers: a character on a soft colour blob */
+.age-btn { border: 2px solid var(--line); box-shadow: 0 6px 14px -10px rgba(10,52,134,.4) }
+.age-btn[aria-pressed="true"] { background: var(--night); color: #fff; border-color: var(--night); box-shadow: 0 12px 22px -10px rgba(10,52,134,.7) }
+.power { border: 0; box-shadow: var(--sh); border-radius: 28px }
+.power:hover { transform: translateY(-6px) }
+.power .art { height: 240px; background: radial-gradient(circle at 50% 78%, color-mix(in srgb, var(--c) 42%, #fff) 0 46%, transparent 46.5%), color-mix(in srgb, var(--c) 13%, #fff) }
+.power .art::before, .power .art::after { content: none }
+.power .art img { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); height: 95%; width: auto; max-width: none }
+.power .art .ball { height: 52%; bottom: 14% }
+.power .art .zap { position: absolute; width: 70px; height: 70px; color: var(--c); right: 22%; top: 12%; transform: rotate(14deg) }
+.power .art .zap.l { left: 20%; right: auto; top: 30%; width: 46px; height: 46px; transform: rotate(-18deg) }
+.power .num { position: absolute; top: 16px; left: 16px; width: 36px; height: 36px; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center;
+  font: 800 17px/1 var(--display); box-shadow: 0 6px 12px -4px color-mix(in srgb, var(--c) 70%, #000) }
+
+/* Soft shadows everywhere else */
+.phone { box-shadow: 0 34px 70px -22px rgba(240,127,31,.6), 0 10px 24px -12px rgba(10,52,134,.3) }
+.tier { border: 0; box-shadow: var(--sh) }
+.tier.main { box-shadow: 0 22px 40px -16px rgba(217,154,6,.6) }
+.guide-col { border: 0; box-shadow: var(--sh) }
+.trust { border-top: 0 }
+.not { border: 0; box-shadow: var(--sh); background: var(--card) }
+.trust { background: var(--paper) }
+.not > i { border: 0; box-shadow: 0 10px 18px -8px rgba(0,0,0,.35) }
+.facts div, .facts div:nth-child(n) { border: 0; box-shadow: var(--sh) }
+.faq details { border: 2px solid transparent; box-shadow: 0 8px 20px -14px rgba(10,52,134,.35) }
+.faq details[open] { border-color: var(--sky) }
+.steps li::before { box-shadow: 0 6px 12px -4px rgba(0,0,0,.35) }
+.scr { outline-color: #2357B8 }
+
+/* The superhero-shadow photo band */
+.shadow-band { background: linear-gradient(180deg, #FBEBD0, #F3D7A8); color: var(--fixed-ink); overflow: hidden }
+.shadow-band .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center }
+.shadow-band img { display: block; width: 100%; height: auto; border-radius: 32px; box-shadow: 0 34px 70px -24px rgba(120,70,10,.55) }
+.shadow-band .eyebrow { color: #B4541E }
+.shadow-band .quote { text-align: start; margin: 14px 0 0; max-width: 14ch; font-size: clamp(36px, 5vw, 62px) }
+.shadow-band .quote small { color: #6B4A2B; opacity: 1 }
+.shadow-band .cta { margin-top: 28px }
+
+@media (max-width: 960px) {
+  .top nav { display: none }
+  .hero { padding-bottom: 120px }
+  .hero .wrap { grid-template-columns: minmax(0, 1fr) }
+  .kids { margin: 8px auto -30px; width: min(100%, 620px) }
+  .shadow-band .wrap { grid-template-columns: minmax(0, 1fr) }
+  .shadow-band img { max-height: 520px; object-fit: cover; object-position: 30% 30% }
+}
+@media (max-width: 620px) {
+  .top .wrap { padding-left: 16px }
+  .hero { padding-top: 104px }
+  .chip { font-size: 11px; padding: 3px 8px 3px 3px; gap: 4px }
+  .chip i { width: 20px; height: 20px }
+  .power .art { height: 220px }
+}
+
+.final .cta { background: var(--fixed-ink); color: #fff; box-shadow: 0 14px 28px -10px rgba(0,0,0,.45) }
+@media (max-width: 620px) {
+  .powers-grid, .guide-cols { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; gap: 14px;
+    overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -20px; padding: 6px 20px 26px; scroll-padding-inline: 20px; scrollbar-width: none }
+  .powers-grid::-webkit-scrollbar, .guide-cols::-webkit-scrollbar { display: none }
+  .power, .guide-col { scroll-snap-align: start }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
+  .facts div { padding: 16px }
+  .facts dd { font-size: 13.5px }
+}
+html { scroll-padding-top: calc(96px + env(safe-area-inset-top, 0px)) }
+/* Teaser removed (13 Dec): the kids sit on the hero's bottom edge. */
+.hero { padding-bottom: 0 }
+.kids { margin-bottom: 0 }
+@media (max-width: 960px) { .hero { padding-bottom: 0 } .kids { margin-bottom: 0 } }
+/* Phone: the section links become a scrolling row under the logo, and swipe rows get dots. */
+@media (max-width: 960px) {
+  .top { margin-bottom: -118px }
+  .top .wrap { height: auto; flex-wrap: wrap; row-gap: 0; padding: 8px 8px 0 18px; border-radius: 26px }
+  .top .brand, .top .nav-cta { height: 52px; display: flex; align-items: center }
+  .top .nav-cta { height: auto }
+  .top nav { display: flex; order: 3; width: 100%; margin: 0; gap: 22px; overflow-x: auto; scrollbar-width: none; padding: 6px 2px 12px; border-top: 1px solid rgba(255,255,255,.14) }
+  .top nav::-webkit-scrollbar { display: none }
+  .top nav a { flex: none; font-size: 15px; padding: 6px 0 }
+  .hero { padding-top: 150px }
+}
+.swipe { display: none }
+@media (max-width: 620px) {
+  .swipe { display: flex; justify-content: center; align-items: center; gap: 7px; margin-top: 2px; font: 600 13px/1 var(--body); color: var(--muted) }
+  .swipe i { width: 8px; height: 8px; border-radius: 99px; background: var(--line); transition: width .2s, background .2s }
+  .swipe i.on { width: 22px; background: var(--cta) }
+  .swipe span { margin-left: 8px }
+}
+/* Phone: the five test steps become a swipe row too. */
+@media (max-width: 620px) {
+  .steps { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%; gap: 14px; row-gap: 0;
+    overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -20px; padding: 18px 20px 20px; scroll-padding-inline: 20px; scrollbar-width: none }
+  .steps::-webkit-scrollbar { display: none }
+  .steps li { grid-template-columns: none; align-items: start; scroll-snap-align: start }
+  .steps li .scr { grid-row: auto; margin: 6px 6px 10px }
+  .steps h3 { align-self: auto }
+  .how .swipe { color: #C4D1EC; margin-bottom: 18px }
+  .how .swipe i { background: rgba(255,255,255,.25) }
+  .how .swipe i.on { background: var(--gold) }
+}
+/* Hero photo (14 Dec): the superhero-shadow girl as a framed card; the power tags float on its edges. */
+.hero { padding-bottom: clamp(56px, 7vw, 96px) }
+.hero .wrap { align-items: center }
+.hero-photo { margin: 0 12px 0 40px }
+.hero-photo::before { display: none }
+.hero-photo img { aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 62%; border-radius: 36px;
+  border: 6px solid rgba(255,255,255,.9); box-shadow: 0 40px 80px -30px rgba(4,25,80,.75) }
+.hero-photo .chip { box-shadow: 0 10px 24px -8px rgba(4,25,80,.45) }
+.shadow-band img.band-kids { border-radius: 0; box-shadow: none; filter: drop-shadow(0 26px 30px rgba(120,70,10,.3)) }
+@media (max-width: 960px) {
+  .hero { padding-bottom: 56px }
+  .hero-photo { margin: 12px auto 0; width: min(100% - 28px, 560px) }
+  .hero-photo img { aspect-ratio: 4 / 4.4 }
+  .hero-photo .chip { left: max(var(--x), -3%) }
+  .shadow-band img.band-kids { max-height: none; object-fit: contain }
+}
+
+.hero.mk { min-height: max(100svh, 640px); padding-block: 0; display: flex; align-items: center; overflow: hidden }
+.hero.mk::before, .mk .doodles { display: none }
+.mk .wrap { display: block; width: 100%; position: relative; z-index: 2 }
+.mk-photo { position: absolute; z-index: 1; display: block }
+.mk-shade { position: absolute; inset: 0; z-index: 1; pointer-events: none }
+
+.hero.mk.mk-b { background: #2A1808; align-items: flex-end }
+.mk-b .mk-blur { position: absolute; z-index: 0; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); object-fit: cover; filter: blur(40px) brightness(.78) saturate(1.15) }
+.mk-b .mk-photo { left: 50%; top: 0; height: 100%; width: auto; transform: translateX(-50%);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent) }
+.mk-b .mk-shade { background: linear-gradient(180deg, transparent 52%, rgba(30,14,2,.88) 100%) }
+.mk-b .hero-copy { justify-items: center; text-align: center; padding-bottom: 44px; gap: 14px }
+.mk-b h1 { font-size: clamp(40px, 5vw, 70px); max-width: none }
+.mk-b .cta-row { justify-items: center }
+@media (max-width: 960px) {
+  .mk-b .mk-blur { display: none }
+  .mk-b .mk-photo { left: 0; transform: none; width: 100%; object-fit: cover; object-position: 40% 22%; -webkit-mask-image: none; mask-image: none }
+  .mk-b .mk-shade { background: linear-gradient(180deg, transparent 40%, rgba(30,14,2,.9) 100%) }
+  .mk-b .hero-copy { padding-bottom: 32px }
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://gemseducationindia.com/#org",
+      "name": "GEMS Education India",
+      "url": "https://gemseducationindia.com/",
+      "logo": "https://gemseducationindia.com/superpower-index/gems-logo.png"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://gemseducationindia.com/superpower-index/#page",
+      "url": "https://gemseducationindia.com/superpower-index/",
+      "name": "Free Talent Test for Kids | GEMS Superpower Index",
+      "description": "A free 20-second talent test for parents of children from Nursery to Grade 12, made by GEMS teachers.",
+      "inLanguage": "en-IN",
+      "dateModified": "2026-12-13",
+      "publisher": { "@id": "https://gemseducationindia.com/#org" },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "GEMS Education India", "item": "https://gemseducationindia.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Superpower Index", "item": "https://gemseducationindia.com/superpower-index/" }
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Is the GEMS Superpower Index free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The test and the basic report are free. You tap 4 answers, share your name, mobile and email, and the report arrives as a PDF on WhatsApp." } },
+        { "@type": "Question", "name": "Which ages is it for?", "acceptedAnswer": { "@type": "Answer", "text": "Children from Nursery to Grade 12. The first tap asks your child's grade, and the questions change to suit that age." } },
+        { "@type": "Question", "name": "Is this an IQ test?", "acceptedAnswer": { "@type": "Answer", "text": "No. It does not measure intelligence and gives no score. It shows what your child is drawn to right now, so you can feed that interest at home and at school." } },
+        { "@type": "Question", "name": "Is it the same as a DMIT or fingerprint test?", "acceptedAnswer": { "@type": "Answer", "text": "No. DMIT tests claim to read talent from fingerprints, and the Indian Psychiatric Society has called that approach unscientific. The Superpower Index uses no fingerprints or biometrics. It asks you what your child actually does, and every report is written and signed off by the GEMS academic team." } },
+        { "@type": "Question", "name": "How can I identify my child's talent at home?", "acceptedAnswer": { "@type": "Answer", "text": "Watch what your child chooses when nobody is directing them: what they build, ask, play and talk about. Notice what they repeat without being asked. The Superpower Index turns those everyday signs into one of six superpowers, with one activity to try this week." } },
+        { "@type": "Question", "name": "What is in the report?", "acceptedAnswer": { "@type": "Answer", "text": "Your child's superpower and their streak (the runner-up power), what it looks like at their age, one activity to try this week, and where that power grows at a GEMS school near you." } },
+        { "@type": "Question", "name": "What happens to my data?", "acceptedAnswer": { "@type": "Answer", "text": "We never ask for your child's name or photo, and your answers are never used for ad targeting. GEMS uses your contact details only to send your report and to talk to you about admissions, and you can opt out at any time." } },
+        { "@type": "Question", "name": "What is the full report?", "acceptedAnswer": { "@type": "Answer", "text": "The basic report comes from your answers as a parent. The full report comes from your child: on a visit to a GEMS school, your child plays a short question game and you get a profile across all six powers." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="top gut">
+  <div class="wrap">
+    <a class="brand" href="https://gemseducationindia.com/" aria-label="GEMS Education India home">
+      <img src="gems-logo.png" alt="GEMS Education" width="72" height="30">
+      <span>Superpower<br>Index</span>
+    </a>
+    <nav aria-label="Sections"><a href="#powers">Powers</a><a href="#how">How it works</a><a href="#report">Report</a><a href="#guide">Guide</a><a href="#faq">FAQ</a></nav>
+    <a class="nav-cta" href="quiz/" data-quiz>Take the test</a>
+  </div>
+</header>
+
+<div class="ribbon gut" id="ribbon" hidden><span></span></div>
+<main>
+<section class="hero mk mk-b gut" aria-labelledby="h1">
+  <img class="mk-photo" src="img/shadow.webp" alt="A smiling schoolgirl in a maroon blazer, hands on hips, casting a superhero shadow on the corridor wall" width="1100" height="1370" fetchpriority="high">
+  <img class="mk-blur" src="img/shadow.webp" alt="" aria-hidden="true">
+  <div class="mk-shade"></div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="eyebrow">Free talent test · Nursery to Grade 12</p>
+      <h1 id="h1">What's your child's <span class="pow">superpower?</span></h1>
+      <p class="ticker" aria-live="off">Could yours be <b id="tick">an Inventor</b>?</p>
+      <div class="cta-row">
+        <a class="cta" href="quiz/" data-quiz>Find my child's superpower
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p class="cta-note"><span>Free</span><span>No child's name needed</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="powers gut" id="powers" aria-labelledby="powers-h" data-age="1">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow c">The six superpowers</p>
+      <h2 id="powers-h">Every child has one. Some have two.</h2>
+    </div>
+    <div class="ages" role="group" aria-label="Show the powers for this age">
+      <button type="button" class="age-btn" data-a="0" aria-pressed="false" id="age-0"><b>3–5</b>Nursery to KG</button>
+      <button type="button" class="age-btn" data-a="1" aria-pressed="true" id="age-1"><b>6–11</b>Grade 1 to 6</button>
+      <button type="button" class="age-btn" data-a="2" aria-pressed="false" id="age-2"><b>12–17</b>Grade 7 to 12</button>
+    </div>
+    <div class="powers-grid">
+      <article class="power" style="--c:var(--inventor)">
+        <div class="art"><span class="num">1</span><img src="img/inventor.webp" alt="A smiling girl holding the cardboard robot she built" width="465" height="700"></div>
+        <div class="body"><h3>The Inventor</h3><p class="tag">Keeps tinkering until it works</p>
+          <dl><dt>Nursery to KG</dt><dd data-a="0">Takes toys apart and puts them back, often better.</dd><dt>Grade 1 to 6</dt><dd data-a="1">Builds before reading the instructions.</dd><dt>Grade 7 to 12</dt><dd data-a="2">Wants to know how things are made, then makes them.</dd></dl></div>
+      </article>
+      <article class="power" style="--c:var(--explorer)">
+        <div class="art"><span class="num">2</span><img src="img/explorer.webp" alt="A boy in glasses with a magnifying glass and a globe" width="397" height="700"></div>
+        <div class="body"><h3>The Explorer</h3><p class="tag">Never stops asking why</p>
+          <dl><dt>Nursery to KG</dt><dd data-a="0">Stops for every ant, leaf and puddle.</dd><dt>Grade 1 to 6</dt><dd data-a="1">Asks "why?" until you run out of answers.</dd><dt>Grade 7 to 12</dt><dd data-a="2">Goes deep on space, nature or the human body.</dd></dl></div>
+      </article>
+      <article class="power" style="--c:var(--storyteller)">
+        <div class="art"><span class="num">3</span><img src="img/storyteller.webp" alt="A girl with braids hugging a storybook" width="353" height="700"></div>
+        <div class="body"><h3>The Storyteller</h3><p class="tag">Finds the words for everything</p>
+          <dl><dt>Nursery to KG</dt><dd data-a="0">Gives every toy a character and a voice.</dd><dt>Grade 1 to 6</dt><dd data-a="1">Narrates the whole day and remembers every line.</dd><dt>Grade 7 to 12</dt><dd data-a="2">Has opinions and the words to argue them.</dd></dl></div>
+      </article>
+      <article class="power" style="--c:var(--maestro)">
+        <div class="art"><span class="num">4</span><img src="img/maestro.webp" alt="A laughing boy playing a ukulele" width="445" height="700"></div>
+        <div class="body"><h3>The Maestro</h3><p class="tag">Brings rhythm and colour</p>
+          <dl><dt>Nursery to KG</dt><dd data-a="0">Dances to every tune and sings in the car.</dd><dt>Grade 1 to 6</dt><dd data-a="1">Hums, draws or performs for any audience.</dd><dt>Grade 7 to 12</dt><dd data-a="2">Lives in playlists, covers or sketchbooks.</dd></dl></div>
+      </article>
+      <article class="power" style="--c:var(--captain)">
+        <div class="art"><span class="num">5</span><img src="img/captain.webp" alt="A girl in an orange hoodie waving a pennant flag" width="515" height="700"></div>
+        <div class="body"><h3>The Captain</h3><p class="tag">Brings others along</p>
+          <dl><dt>Nursery to KG</dt><dd data-a="0">Gets the other children into a game.</dd><dt>Grade 1 to 6</dt><dd data-a="1">Organises friends and spots who is left out.</dd><dt>Grade 7 to 12</dt><dd data-a="2">Takes charge of group projects and plans.</dd></dl></div>
+      </article>
+      <article class="power" style="--c:var(--champion)">
+        <div class="art"><span class="num">6</span><img src="img/champion.webp" alt="A grinning boy in a red jersey kicking a football" width="359" height="700"></div>
+        <div class="body"><h3>The Champion</h3><p class="tag">Never sits still for long</p>
+          <dl><dt>Nursery to KG</dt><dd data-a="0">Climbs everything and runs instead of walking.</dd><dt>Grade 1 to 6</dt><dd data-a="1">Learns best by doing and loves a race.</dd><dt>Grade 7 to 12</dt><dd data-a="2">Trains, competes and keeps score.</dd></dl></div>
+      </article>
+    </div>
+    <div class="swipe" data-for=".powers-grid" aria-hidden="true"><span>Swipe</span></div>
+  </div>
+</section>
+
+<section class="how gut" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">How the test works</p>
+      <h2 id="how-h">Four taps. About 20 seconds.</h2>
+    </div>
+    <ol class="steps">
+      <li>
+        <div class="scr" aria-hidden="true"><p class="sq">Which grade?</p><div class="g4">
+          <i>Nursery</i><i>KG</i><i class="on">1–2</i><i>3–4</i><i>5–6</i><i>7–8</i><i>9–10</i><i>11–12</i></div></div>
+        <h3>Pick the grade</h3><p>Questions fit their age.</p></li>
+      <li>
+        <div class="scr" aria-hidden="true"><p class="sq">Free afternoon?</p><div class="g2">
+          <i style="--c:var(--inventor)" class="on"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5"><circle cx="24" cy="24" r="14" stroke-dasharray="5.5 5.5"/><circle cx="24" cy="24" r="6"/></svg></i>
+          <i style="--c:var(--maestro)"><svg viewBox="0 0 48 48" fill="currentColor"><circle cx="16" cy="34" r="7"/><rect x="20" y="8" width="4.5" height="27"/><path d="M24 8c8 2 12 6 12 13-3-4-7-5-12-5z"/></svg></i>
+          <i style="--c:var(--champion)"><svg viewBox="0 0 48 48" fill="currentColor"><path d="M28 4L10 27h12l-4 17 20-25H26z"/></svg></i>
+          <i style="--c:var(--storyteller)"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><path d="M6 12c6-2 12-2 18 2v24c-6-4-12-4-18-2zM42 12c-6-2-12-2-18 2v24c6-4 12-4 18-2z"/></svg></i></div></div>
+        <h3>Free time</h3><p>Pick a picture.</p></li>
+      <li>
+        <div class="scr" aria-hidden="true"><p class="sq">They always say…</p><div class="says">
+          <i>"How?"</i><i class="on">"Why?"</i><i>"Again!"</i><i>"Me too?"</i></div></div>
+        <h3>What they say</h3><p>You'll know it instantly.</p></li>
+      <li>
+        <div class="scr" aria-hidden="true"><p class="sq">One superpower?</p><div class="g2 words">
+          <i style="--c:var(--explorer)">Talk to animals</i><i style="--c:var(--champion)" class="on">Super speed</i><i style="--c:var(--storyteller)">Magic voice</i><i style="--c:var(--captain)">Make a friend</i></div></div>
+        <h3>A scene or a power</h3><p>Kids love this one.</p></li>
+      <li class="done">
+        <div class="scr wa" aria-hidden="true"><p class="sq">GEMS Education</p>
+          <div class="msg"><div class="pdf"><span>PDF</span><b>Superpower report</b></div>Your child is <b>an Inventor</b> with a Captain streak.</div></div>
+        <h3>Get the report</h3><p>A PDF on WhatsApp.</p></li>
+    </ol>
+    <div class="swipe" data-for=".steps" aria-hidden="true"><span>Swipe</span></div>
+    <div class="cta-row">
+      <a class="cta" href="quiz/" data-quiz>Start with tap 1
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <p class="cta-note"><span>Any phone</span><span>No app</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="report gut" id="report" aria-labelledby="report-h">
+  <div class="wrap report-grid">
+    <figure class="phone" aria-label="Sample report">
+      <div class="notch"></div>
+      <div class="sample">
+        <div class="head"><div class="medal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5"><circle cx="24" cy="24" r="14" stroke-dasharray="5.5 5.5"/><circle cx="24" cy="24" r="6"/></svg></div>
+          <small>Grade 1 to 2 · Sample report</small><strong>The Inventor</strong><span>with a <em>Captain streak</em></span></div>
+        <div class="rows">
+          <div><i style="--c:var(--explorer)">✓</i><p><b>At this age</b>Builds before reading the instructions.</p></div>
+          <div><i style="--c:var(--cta)">★</i><p><b>Try this week</b>Fix one small thing at home together.</p></div>
+          <div><i style="--c:var(--sky)">⌂</i><p><b>Where it grows</b>The lab or club at your nearest GEMS school.</p></div>
+        </div>
+      </div>
+      <figcaption class="tagline">Sample. Every report is signed off by the GEMS academic team.</figcaption>
+    </figure>
+    <div>
+      <div class="sec-head" style="margin-bottom:24px">
+        <p class="eyebrow c">Your report</p>
+        <h2 id="report-h">Written for your child, not for a spreadsheet</h2>
+        <p>No score. No ranking. Nothing to pass or fail.</p>
+      </div>
+      <div class="tiers">
+        <div class="tier main"><p class="pill">Free · 20 seconds</p><h3>Basic report</h3><p class="sub">From your 4 taps</p>
+          <ul><li>Superpower and streak</li><li>What it looks like now</li><li>One thing to try</li><li>Where it grows nearby</li></ul></div>
+        <div class="tier"><p class="pill alt">Campus visit · 15 min</p><h3>Full report</h3><p class="sub">From your child's own answers</p>
+          <ul><li>A short question game</li><li>All six powers mapped</li><li>Chat with a GEMS teacher</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="guide gut" id="guide" aria-labelledby="guide-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow c">A parent's guide</p>
+      <h2 id="guide-h">How to identify your child's talent at home</h2>
+      <p>Talent shows up first as interest. Watch what they go back to.</p>
+    </div>
+    <div class="guide-cols">
+      <div class="guide-col" style="--c:var(--maestro)"><header><b>3–5</b><div><p class="age">Ages 3 to 5</p><h3>Nursery and KG</h3></div></header><ul>
+        <li><i><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></i>The toy they pick first, every time</li>
+        <li><i><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></i>"How" questions or "why" questions</li>
+        <li><i><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-4 3-6 6-6s6 2 6 6M14 20c0-3 1.5-5 4-5s4 2 4 5"/></svg></i>Leading, joining or watching</li>
+        <li><i><svg viewBox="0 0 24 24"><path d="M12 3l2.5 6 6.5.5-5 4.2 1.6 6.3L12 16.6 6.4 20l1.6-6.3-5-4.2 6.5-.5z"/></svg></i>Offer a mix, see what sticks</li></ul></div>
+      <div class="guide-col" style="--c:var(--explorer)"><header><b>6–11</b><div><p class="age">Ages 6 to 11</p><h3>Grade 1 to 6</h3></div></header><ul>
+        <li><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i>What they do on a free Sunday</li>
+        <li><i><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></i>What they explain unasked</li>
+        <li><i><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M5 4l3 3M19 4l-3 3"/></svg></i>What they talk about at dinner</li>
+        <li><i><svg viewBox="0 0 24 24"><path d="M5 21V4h11l-2 4 2 4H5"/></svg></i>Give a club one full term</li></ul></div>
+      <div class="guide-col" style="--c:var(--storyteller)"><header><b>12–17</b><div><p class="age">Ages 12 to 17</p><h3>Grade 7 to 12</h3></div></header><ul>
+        <li><i><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></i>Their video rabbit holes</li>
+        <li><i><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-4 3-6 6-6s6 2 6 6M14 20c0-3 1.5-5 4-5s4 2 4 5"/></svg></i>Their role in group projects</li>
+        <li><i><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3zM9.5 21h5"/></svg></i>What they'd do with a free week</li>
+        <li><i><svg viewBox="0 0 24 24"><path d="M4 12h12M12 6l6 6-6 6"/></svg></i>Link it to options before streams</li></ul></div>
+    </div>
+    <div class="swipe" data-for=".guide-cols" aria-hidden="true"><span>Swipe</span></div>
+  </div>
+</section>
+
+<section class="trust gut" id="trust" aria-labelledby="trust-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow c">Made by teachers</p>
+      <h2 id="trust-h">Not an IQ test. Not a fingerprint test.</h2>
+    </div>
+    <div class="not-grid">
+      <div class="not no"><i>✕</i><h3>No score</h3><p>No rank, no "low result". Every child gets a superpower.</p></div>
+      <div class="not no"><i>✕</i><h3>No fingerprints</h3><p>No biometrics. The Indian Psychiatric Society calls DMIT unscientific.</p></div>
+      <div class="not yes"><i>✓</i><h3>Teacher-made</h3><p>Signed off by the GEMS academic team.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="shadow-band gut">
+  <div class="wrap">
+    <img class="band-kids" src="img/kids.webp" alt="Six smiling children: one with a cardboard robot, one with a globe, one with a storybook, one with a ukulele, one waving a flag and one kicking a football" width="1500" height="986" loading="lazy">
+    <div>
+      <p class="eyebrow">Every child has a superpower</p>
+      <p class="quote">"We see genius in every child."<small>GEMS Education, founded by two teachers and still led by educators.</small></p>
+      <a class="cta" href="quiz/" data-quiz>Find theirs
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="method gut" id="method" aria-labelledby="method-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow c">The method</p>
+      <h2 id="method-h">How the Superpower Index works</h2>
+    </div>
+    <dl class="facts">
+      <div><dt>6</dt><dd><b>Superpowers</b>Six ways children show what draws them in.</dd></div>
+      <div><dt>3</dt><dd><b>Question sets</b>Nursery to KG, Grade 1 to 6, Grade 7 to 12.</dd></div>
+      <div><dt>512</dt><dd><b>Report paths</b>Each built from blocks GEMS teachers sign off.</dd></div>
+      <div><dt>1 in 6</dt><dd><b>Fair scoring</b>Each power tops for about one child in six.</dd></div>
+    </dl>
+    <p class="updated">Last updated December 2026 · Written with the GEMS academic team</p>
+  </div>
+</section>
+
+<section class="faqs gut" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow c">Questions parents ask</p>
+      <h2 id="faq-h">Good questions</h2>
+    </div>
+    <div class="faq">
+      <details open><summary>Is the GEMS Superpower Index free?</summary><p>Yes. The test and the basic report are free. You tap 4 answers, share your name, mobile and email, and the report arrives as a PDF on WhatsApp.</p></details>
+      <details><summary>Which ages is it for?</summary><p>Children from Nursery to Grade 12. The first tap asks your child's grade, and the questions change to suit that age.</p></details>
+      <details><summary>Is this an IQ test?</summary><p>No. It does not measure intelligence and gives no score. It shows what your child is drawn to right now, so you can feed that interest at home and at school.</p></details>
+      <details><summary>Is it the same as a DMIT or fingerprint test?</summary><p>No. DMIT tests claim to read talent from fingerprints, and the Indian Psychiatric Society has called that approach unscientific. The Superpower Index uses no fingerprints or biometrics. It asks you what your child actually does, and every report is written and signed off by the GEMS academic team.</p></details>
+      <details><summary>How can I identify my child's talent at home?</summary><p>Watch what your child chooses when nobody is directing them: what they build, ask, play and talk about. Notice what they repeat without being asked. The Superpower Index turns those everyday signs into one of six superpowers, with one activity to try this week.</p></details>
+      <details><summary>What is in the report?</summary><p>Your child's superpower and their streak (the runner-up power), what it looks like at their age, one activity to try this week, and where that power grows at a GEMS school near you.</p></details>
+      <details><summary>What happens to my data?</summary><p>We never ask for your child's name or photo, and your answers are never used for ad targeting. GEMS uses your contact details only to send your report and to talk to you about admissions, and you can opt out at any time.</p></details>
+      <details><summary>What is the full report?</summary><p>The basic report comes from your answers as a parent. The full report comes from your child: on a visit to a GEMS school, your child plays a short question game and you get a profile across all six powers.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final gut" aria-labelledby="final-h">
+  <div class="wrap">
+    <h2 id="final-h">Ready to meet their superpower?</h2>
+    <p>Four taps, twenty seconds, one report you'll want to forward to the family group.</p>
+    <a class="cta" href="quiz/" data-quiz>Take the free test
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="cta-note"><span>Free</span><span>Nursery to Grade 12</span><span>Report on WhatsApp</span></p>
+  </div>
+</section>
+</main>
+
+<footer class="site gut">
+  <div class="wrap">
+    <p>© GEMS Education India · Superpower Index</p>
+    <nav aria-label="Legal">
+      <a href="https://gemseducationindia.com/">GEMS Education India</a>
+      <a href="https://gemseducationindia.com/privacy-policy">Privacy policy</a>
+      <a href="https://gemseducationindia.com/terms-of-use">Terms of use</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="campaigns.js"></script>
+<script>
+(() => {
+  const POWERS = [
+    ["an Inventor", "var(--inventor)", "Inventor", "Inventors keep tinkering until it works. Lego, screwdrivers and \"let me try\" are their language."],
+    ["an Explorer", "var(--explorer)", "Explorer", "Explorers never stop asking why. Every walk turns into a field trip."],
+    ["a Storyteller", "var(--storyteller)", "Storyteller", "Storytellers find the words for everything."],
+    ["a Maestro", "var(--maestro)", "Maestro", "Maestros bring rhythm and colour to everything."],
+    ["a Captain", "var(--captain)", "Captain", "Captains bring others along. The game doesn't start until everyone is in."],
+    ["a Champion", "var(--champion)", "Champion", "Champions never sit still for long. If it can be a race, it is one."]
+  ];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const tick = document.getElementById("tick");
+  const badges = [...document.querySelectorAll(".chip")];
+  let i = 0;
+  function show(n) {
+    tick.textContent = POWERS[n][0];
+    tick.parentElement.style.setProperty("--tc", POWERS[n][1]);
+    badges.forEach(b => b.classList.toggle("on", +b.dataset.p === n));
+  }
+  show(0);
+  if (!reduce) setInterval(() => { i = (i + 1) % POWERS.length; show(i); }, 2200);
+
+
+
+  document.querySelectorAll(".swipe").forEach(box => {
+    const row = document.querySelector(box.dataset.for);
+    const n = row.children.length;
+    box.insertAdjacentHTML("afterbegin", Array.from({ length: n }, () => "<i></i>").join(""));
+    const dots = [...box.querySelectorAll("i")];
+    const mark = () => {
+      const atEnd = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4;
+      const i = atEnd ? n - 1 : Math.round(row.scrollLeft / (row.children[0].offsetWidth + 14));
+      dots.forEach((d, k) => d.classList.toggle("on", k === Math.min(i, n - 1)));
+    };
+    row.addEventListener("scroll", mark, { passive: true });
+    mark();
+  });
+  const sec = document.getElementById("powers");
+  document.querySelectorAll(".age-btn").forEach(btn => btn.addEventListener("click", () => {
+    sec.dataset.age = btn.dataset.a;
+    document.querySelectorAll(".age-btn").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+  }));
+
+})();
+</script>
+</body>
+</html>
