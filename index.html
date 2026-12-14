@@ -434,6 +434,22 @@ html { scroll-padding-top: calc(96px + env(safe-area-inset-top, 0px)) }
   .how .swipe i { background: rgba(255,255,255,.25) }
   .how .swipe i.on { background: var(--gold) }
 }
+/* Hero photo (14 Dec): the superhero-shadow girl as a framed card; the power tags float on its edges. */
+.hero { padding-bottom: clamp(56px, 7vw, 96px) }
+.hero .wrap { align-items: center }
+.hero-photo { margin: 0 12px 0 40px }
+.hero-photo::before { display: none }
+.hero-photo img { aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 62%; border-radius: 36px;
+  border: 6px solid rgba(255,255,255,.9); box-shadow: 0 40px 80px -30px rgba(4,25,80,.75) }
+.hero-photo .chip { box-shadow: 0 10px 24px -8px rgba(4,25,80,.45) }
+.shadow-band img.band-kids { border-radius: 0; box-shadow: none; filter: drop-shadow(0 26px 30px rgba(120,70,10,.3)) }
+@media (max-width: 960px) {
+  .hero { padding-bottom: 56px }
+  .hero-photo { margin: 12px auto 0; width: min(100% - 28px, 560px) }
+  .hero-photo img { aspect-ratio: 4 / 4.4 }
+  .hero-photo .chip { left: max(var(--x), -3%) }
+  .shadow-band img.band-kids { max-height: none; object-fit: contain }
+}
 </style>
 <script type="application/ld+json">
 {
@@ -519,14 +535,14 @@ html { scroll-padding-top: calc(96px + env(safe-area-inset-top, 0px)) }
         <p class="cta-note"><span>Free</span><span>No child's name needed</span></p>
       </div>
     </div>
-    <figure class="kids">
-      <img src="img/kids.webp" alt="Six smiling children: one with a cardboard robot, one with a globe, one with a storybook, one with a ukulele, one waving a flag and one kicking a football" width="1500" height="986" fetchpriority="high">
-      <span class="chip" data-p="0" style="--x:2%;--y:30%;--c:var(--inventor)"><i><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="6"><circle cx="24" cy="24" r="14" stroke-dasharray="5.5 5.5"/><circle cx="24" cy="24" r="6"/></svg></i>Inventor</span>
-      <span class="chip" data-p="1" style="--x:18%;--y:6%;--c:var(--explorer)"><i><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5"><circle cx="24" cy="24" r="18"/><path d="M30 18l-4 10-8 2 4-10z" fill="currentColor"/></svg></i>Explorer</span>
-      <span class="chip" data-p="2" style="--x:33%;--y:66%;--c:var(--storyteller)"><i><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M6 12c6-2 12-2 18 2v24c-6-4-12-4-18-2zM42 12c-6-2-12-2-18 2v24c6-4 12-4 18-2z"/></svg></i>Storyteller</span>
-      <span class="chip" data-p="3" style="--x:55%;--y:12%;--c:var(--maestro)"><i><svg viewBox="0 0 48 48" fill="currentColor"><circle cx="16" cy="34" r="7"/><rect x="20" y="8" width="4.5" height="27"/><path d="M24 8c8 2 12 6 12 13-3-4-7-5-12-5z"/></svg></i>Maestro</span>
-      <span class="chip" data-p="4" style="--x:68%;--y:27%;--c:var(--captain)"><i><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M12 42V6"/><path d="M12 8h24l-6 8 6 8H12z" fill="currentColor"/></svg></i>Captain</span>
-      <span class="chip" data-p="5" style="--x:77%;--y:68%;--c:var(--champion)"><i><svg viewBox="0 0 48 48" fill="currentColor"><path d="M28 4L10 27h12l-4 17 20-25H26z"/></svg></i>Champion</span>
+    <figure class="kids hero-photo">
+      <img src="img/shadow.webp" alt="A smiling schoolgirl in a maroon blazer, hands on hips, casting a superhero shadow on the corridor wall" width="1100" height="1370" fetchpriority="high">
+      <span class="chip" data-p="0" style="--x:-7%;--y:14%;--c:var(--inventor)"><i><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="6"><circle cx="24" cy="24" r="14" stroke-dasharray="5.5 5.5"/><circle cx="24" cy="24" r="6"/></svg></i>Inventor</span>
+      <span class="chip" data-p="1" style="--x:-9%;--y:44%;--c:var(--explorer)"><i><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5"><circle cx="24" cy="24" r="18"/><path d="M30 18l-4 10-8 2 4-10z" fill="currentColor"/></svg></i>Explorer</span>
+      <span class="chip" data-p="2" style="--x:-6%;--y:74%;--c:var(--storyteller)"><i><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M6 12c6-2 12-2 18 2v24c-6-4-12-4-18-2zM42 12c-6-2-12-2-18 2v24c6-4 12-4 18-2z"/></svg></i>Storyteller</span>
+      <span class="chip" data-p="3" style="--x:78%;--y:8%;--c:var(--maestro)"><i><svg viewBox="0 0 48 48" fill="currentColor"><circle cx="16" cy="34" r="7"/><rect x="20" y="8" width="4.5" height="27"/><path d="M24 8c8 2 12 6 12 13-3-4-7-5-12-5z"/></svg></i>Maestro</span>
+      <span class="chip" data-p="4" style="--x:80%;--y:40%;--c:var(--captain)"><i><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M12 42V6"/><path d="M12 8h24l-6 8 6 8H12z" fill="currentColor"/></svg></i>Captain</span>
+      <span class="chip" data-p="5" style="--x:77%;--y:84%;--c:var(--champion)"><i><svg viewBox="0 0 48 48" fill="currentColor"><path d="M28 4L10 27h12l-4 17 20-25H26z"/></svg></i>Champion</span>
     </figure>
   </div>
 </section>
@@ -693,7 +709,7 @@ html { scroll-padding-top: calc(96px + env(safe-area-inset-top, 0px)) }
 
 <section class="shadow-band gut">
   <div class="wrap">
-    <img src="img/shadow.webp" alt="A smiling schoolgirl in a maroon blazer, hands on hips, casting a superhero shadow on the corridor wall" width="1100" height="1370">
+    <img class="band-kids" src="img/kids.webp" alt="Six smiling children: one with a cardboard robot, one with a globe, one with a storybook, one with a ukulele, one waving a flag and one kicking a football" width="1500" height="986" loading="lazy">
     <div>
       <p class="eyebrow">Every child has a superpower</p>
       <p class="quote">"We see genius in every child."<small>GEMS Education, founded by two teachers and still led by educators.</small></p>
