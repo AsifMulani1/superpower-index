@@ -91,14 +91,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .hero h1 .pow { z-index: 0 }
 .hero .cta-row { display: grid; gap: 14px; justify-items: start }
 
-/* Powers: one age switch drives every card, so each card shows one line, not three. */
-.ages { display: flex; flex-wrap: wrap; gap: 10px; margin: -8px 0 28px }
-.age-btn { all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 2px; min-height: 44px; padding: 10px 18px; border: 2.5px solid var(--ink); border-radius: 16px;
-  background: var(--card); color: var(--ink); font: 600 14px/1.2 var(--body); transition: transform .12s }
-.age-btn b { font: 800 22px/1 var(--display) }
-.age-btn:hover { transform: translateY(-2px) }
-.age-btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); box-shadow: 4px 4px 0 var(--gold) }
-.age-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px }
 .powers-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px }
 .power h3 { font-size: 26px !important }
 .g4.ages3 { grid-template-columns: 1fr }
@@ -114,10 +106,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .power .body { padding: 20px 22px 22px; display: grid; gap: 10px; align-content: start }
 .power h3 { font-size: 30px; line-height: 1 }
 .power .tag { font: 700 16px/1.3 var(--display); color: var(--c) }
-.power dl { margin: 0 }
-.power dt { display: none }
-.power dd { margin: 0; font-size: 16px; line-height: 1.5; display: none }
-.powers[data-age="0"] dd[data-a="0"], .powers[data-age="1"] dd[data-a="1"], .powers[data-age="2"] dd[data-a="2"] { display: block }
 .power .try { margin-top: 4px; background: var(--paper); border: 2px dashed var(--c); border-radius: 16px; padding: 12px 14px; font-size: 15px; line-height: 1.45 }
 .power .try b { display: block; font: 800 13px/1 var(--display); color: var(--c); margin-bottom: 5px; letter-spacing: .02em }
 
@@ -270,8 +258,6 @@ footer.site a { color: #fff }
 }
 @media (max-width: 620px) {
   .powers-grid, .tiers, .facts { grid-template-columns: minmax(0, 1fr) }
-  .ages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px }
-  .age-btn { padding: 10px; font-size: 12px }
   .steps { grid-template-columns: minmax(0, 1fr); row-gap: 22px }
   .steps li { grid-template-columns: 132px minmax(0, 1fr); column-gap: 16px; align-items: center }
   .steps li .scr { grid-row: span 2; margin: 6px }
@@ -321,8 +307,6 @@ body::before { background: var(--hero-a) }
 .hero h1 .pow::after { background: rgba(255,255,255,.25) }
 
 /* Powers: a character on a soft colour blob */
-.age-btn { border: 2px solid var(--line); box-shadow: 0 6px 14px -10px rgba(10,52,134,.4) }
-.age-btn[aria-pressed="true"] { background: var(--night); color: #fff; border-color: var(--night); box-shadow: 0 12px 22px -10px rgba(10,52,134,.7) }
 .power { border: 0; box-shadow: var(--sh); border-radius: 28px }
 .power:hover { transform: translateY(-6px) }
 .power .art { height: 240px; background: radial-gradient(circle at 50% 78%, color-mix(in srgb, var(--c) 42%, #fff) 0 46%, transparent 46.5%), color-mix(in srgb, var(--c) 13%, #fff) }
@@ -540,57 +524,44 @@ html[data-launch="soon"] a[data-quiz] { cursor: default }
   <a class="scroll-cue" href="#powers" aria-label="See the eight superpowers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
 </section>
 
-<section class="powers gut" id="powers" aria-labelledby="powers-h" data-age="1">
+<section class="powers gut" id="powers" aria-labelledby="powers-h">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow c">The eight superpowers</p>
       <h2 id="powers-h">Every child has one. Some have two.</h2>
     </div>
-    <div class="ages" role="group" aria-label="Show the powers for this age">
-      <button type="button" class="age-btn" data-a="0" aria-pressed="false" id="age-0"><b>3–5</b>Little Explorers</button>
-      <button type="button" class="age-btn" data-a="1" aria-pressed="true" id="age-1"><b>6–10</b>Young Discoverers</button>
-      <button type="button" class="age-btn" data-a="2" aria-pressed="false" id="age-2"><b>11–15</b>Future Shapers</button>
-    </div>
     <div class="powers-grid">
       <article class="power" style="--c:#F07F1F">
         <div class="art"><span class="num">1</span><img src="img/inventor.webp" alt="" width="465" height="700"></div>
-        <div class="body"><h3>The Builder</h3><p class="tag">Learns by making things work</p>
-          <dl><dt>Little Explorers</dt><dd data-a="0">Stacks, fits and builds before anything else.</dd><dt>Young Discoverers</dt><dd data-a="1">Builds the model before reading the instructions.</dd><dt>Future Shapers</dt><dd data-a="2">Wants to design something useful, then build it.</dd></dl></div>
+        <div class="body"><h3>The Builder</h3><p class="tag">Learns by making things work</p></div>
       </article>
       <article class="power" style="--c:#23A05A">
         <div class="art"><span class="num">2</span><img src="img/explorer.webp" alt="" width="465" height="700"></div>
-        <div class="body"><h3>The Explorer</h3><p class="tag">Asks questions, loves to discover</p>
-          <dl><dt>Little Explorers</dt><dd data-a="0">Stops for every ant, leaf and puddle.</dd><dt>Young Discoverers</dt><dd data-a="1">Asks “why?” until you run out of answers.</dd><dt>Future Shapers</dt><dd data-a="2">Goes deep on a topic and researches it alone.</dd></dl></div>
+        <div class="body"><h3>The Explorer</h3><p class="tag">Asks questions, loves to discover</p></div>
       </article>
       <article class="power" style="--c:#0E8C9B">
         <div class="art"><span class="num">3</span><img src="img/thinker.webp" alt="" width="465" height="700"></div>
-        <div class="body"><h3>The Thinker</h3><p class="tag">Spots patterns and connections</p>
-          <dl><dt>Little Explorers</dt><dd data-a="0">Sorts, matches and spots what looks alike.</dd><dt>Young Discoverers</dt><dd data-a="1">Loves puzzles and finds the rule behind things.</dd><dt>Future Shapers</dt><dd data-a="2">Connects ideas and enjoys a hard strategy game.</dd></dl></div>
+        <div class="body"><h3>The Thinker</h3><p class="tag">Spots patterns and connections</p></div>
       </article>
       <article class="power" style="--c:#5B5BE0">
         <div class="art"><span class="num">4</span><img src="img/storyteller.webp" alt="" width="465" height="700"></div>
-        <div class="body"><h3>The Storyteller</h3><p class="tag">Learns through words and stories</p>
-          <dl><dt>Little Explorers</dt><dd data-a="0">Gives every toy a character and a voice.</dd><dt>Young Discoverers</dt><dd data-a="1">Reads, listens and makes up stories of their own.</dd><dt>Future Shapers</dt><dd data-a="2">Writes, discusses and argues a point well.</dd></dl></div>
+        <div class="body"><h3>The Storyteller</h3><p class="tag">Learns through words and stories</p></div>
       </article>
       <article class="power" style="--c:#9A4FD1">
         <div class="art"><span class="num">5</span><img src="img/artist.webp" alt="" width="465" height="700"></div>
-        <div class="body"><h3>The Artist</h3><p class="tag">Learns by seeing and designing</p>
-          <dl><dt>Little Explorers</dt><dd data-a="0">Notices colours, pictures and pretty things.</dd><dt>Young Discoverers</dt><dd data-a="1">Draws, paints and designs whenever there's time.</dd><dt>Future Shapers</dt><dd data-a="2">Notices design everywhere: buildings, posters, photos.</dd></dl></div>
+        <div class="body"><h3>The Artist</h3><p class="tag">Learns by seeing and designing</p></div>
       </article>
       <article class="power" style="--c:#DB3F86">
         <div class="art"><span class="num">6</span><img src="img/maestro.webp" alt="" width="465" height="700"></div>
-        <div class="body"><h3>The Performer</h3><p class="tag">Learns through voice and performance</p>
-          <dl><dt>Little Explorers</dt><dd data-a="0">Sings, acts and puts on little shows.</dd><dt>Young Discoverers</dt><dd data-a="1">Enjoys presenting, acting and explaining aloud.</dd><dt>Future Shapers</dt><dd data-a="2">Shares ideas through talks, videos or the stage.</dd></dl></div>
+        <div class="body"><h3>The Performer</h3><p class="tag">Learns through voice and performance</p></div>
       </article>
       <article class="power" style="--c:#E5473A">
         <div class="art"><span class="num">7</span><img src="img/champion.webp" alt="" width="465" height="700"></div>
-        <div class="body"><h3>The Mover</h3><p class="tag">Learns by doing and experiencing</p>
-          <dl><dt>Little Explorers</dt><dd data-a="0">Climbs, runs and jumps instead of walking.</dd><dt>Young Discoverers</dt><dd data-a="1">Learns best by trying things out and moving.</dd><dt>Future Shapers</dt><dd data-a="2">Prefers hands-on, practical learning to sitting still.</dd></dl></div>
+        <div class="body"><h3>The Mover</h3><p class="tag">Learns by doing and experiencing</p></div>
       </article>
       <article class="power" style="--c:#D99A06">
         <div class="art"><span class="num">8</span><img src="img/captain.webp" alt="" width="465" height="700"></div>
-        <div class="body"><h3>The Connector</h3><p class="tag">Learns through people and teamwork</p>
-          <dl><dt>Little Explorers</dt><dd data-a="0">Makes friends and gets others into the game.</dd><dt>Young Discoverers</dt><dd data-a="1">Organises friends and helps the team.</dd><dt>Future Shapers</dt><dd data-a="2">Brings people together around an idea.</dd></dl></div>
+        <div class="body"><h3>The Connector</h3><p class="tag">Learns through people and teamwork</p></div>
       </article>
     </div>
     <div class="swipe" data-for=".powers-grid" aria-hidden="true"><span>Swipe</span></div>
@@ -808,11 +779,6 @@ html[data-launch="soon"] a[data-quiz] { cursor: default }
     row.addEventListener("scroll", mark, { passive: true });
     mark();
   });
-  const sec = document.getElementById("powers");
-  document.querySelectorAll(".age-btn").forEach(btn => btn.addEventListener("click", () => {
-    sec.dataset.age = btn.dataset.a;
-    document.querySelectorAll(".age-btn").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
-  }));
 
 })();
 </script>
